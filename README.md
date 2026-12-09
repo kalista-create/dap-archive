@@ -1,11 +1,24 @@
-# DAP Core Foundation — Build 01.0
+# DAP Foundation — Build 02.1
 
-First static interface foundation for the fictional DAP Internal Network.
+First expanded foundation and authentication-preview build for the fictional DAP Internal Network.
 
-- `index.html` — application shell and primary navigation
-- `assets/css/core.css` — approved visual palette, responsive layout and subtle motion
-- `assets/js/core.js` — navigation and placeholder module views
+## Files
+- `index.html` — preview gate and application shell
+- `assets/css/core.css` — approved graphite/steel/brass visual system and responsive layout
+- `assets/js/core.js` — local preview navigation, dashboard, directorate index, profile preview and interface preferences
 
-The dashboard, navigation and eight directorate identities are represented. Other modules are intentionally placeholders; canonical personnel, object, medical, research and classified records are not loaded yet.
+## Important limitations
+- The entry screen is a preview gate, not real authentication.
+- `kalista.admin` is displayed as an owner preview identity only. No password is requested or validated.
+- Roles and clearance shown here are descriptive UI data, not enforced permissions.
+- No real mail delivery, cross-device synchronization, secure database or protected document storage is implemented.
+- GitHub Pages is public hosting. Never upload real passwords, private personal data or genuinely confidential material.
 
-**Security:** GitHub Pages is public static hosting. This is a UI prototype only. Do not store real passwords, secrets, private personal data or genuinely confidential material in this repository. No real authentication or access enforcement is implemented.
+## Upload
+Keep the folder structure intact:
+- `index.html`
+- `assets/css/core.css`
+- `assets/js/core.js`
+- `README.md`
+
+The 16 canonical personnel portraits are intentionally not included. Their original image files must be supplied before personnel profiles are populated.
