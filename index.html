@@ -1,10 +1,73 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171a1e"><title>DAP — Internal Network</title><link rel="stylesheet" href="assets/css/core.css"></head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111519">
+  <title>DAP — Internal Network</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/core.css">
+</head>
 <body>
-<header class="topbar"><a class="brand" href="#"><span class="emblem">D</span><span><b>DEPARTMENT OF ANOMALOUS PHENOMENA</b><small>Департамент аномальных проявлений</small><em>DAP INTERNAL NETWORK · 2003</em></span></a><div class="topmeta"><span class="online">NETWORK CONNECTED<small>Сеть подключена</small></span><time id="clock">--:--:--</time></div></header>
-<div class="layout"><nav class="sidebar" aria-label="Main navigation">
-<p class="nav-caption">WORKSPACE<small>Рабочая среда</small></p><button class="nav active" data-page="dashboard"><i>▦</i><span>Dashboard<small>Главная панель</small></span></button>
-<p class="nav-caption">ORGANIZATION<small>Организация</small></p><button class="nav" data-page="directorates"><i>▤</i><span>Directorates<small>Управления</small></span></button><button class="nav" data-page="international"><i>◎</i><span>International<small>Международная сеть</small></span></button>
-<p class="nav-caption">INFORMATION<small>Информация</small></p><button class="nav" data-page="databases"><i>⌕</i><span>Databases<small>Базы данных</small></span></button><button class="nav" data-page="archives"><i>▧</i><span>Archives<small>Архивы</small></span></button><button class="nav" data-page="mail"><i>✉</i><span>DAP Mail<small>Внутренняя почта</small></span></button>
-<p class="nav-caption">ACCOUNT<small>Учётная запись</small></p><button class="nav" data-page="system"><i>⚙</i><span>System<small>Система</small></span></button>
-<div class="sidebar-foot"><b>LOCAL PREVIEW</b><small>Демонстрационная оболочка. Защищённая авторизация ещё не подключена.</small></div></nav><main id="main" class="main" tabindex="-1"></main></div><div id="toast" role="status" aria-live="polite"></div><script src="assets/js/core.js"></script></body></html>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="DAP Internal Network home" data-home>
+      <span class="seal" aria-hidden="true">
+        <svg viewBox="0 0 64 72" role="img">
+          <path d="M32 3 57 11 54 49 32 67 10 49 7 11Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M32 10 50 16 47 45 32 58 17 45 14 16Z" fill="none" stroke="currentColor" opacity=".55"/>
+          <path d="M22 48V29L32 18 42 29V48M18 48H46M26 48V36H38V48" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M32 8V3M29 8 32 3 35 8M12 25Q3 35 14 48M52 25Q61 35 50 48" fill="none" stroke="currentColor" stroke-width="1"/>
+          <circle cx="32" cy="13" r="2" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-copy">
+        <b>DEPARTMENT OF ANOMALOUS PHENOMENA</b>
+        <small>Департамент аномальных проявлений</small>
+        <em>DAP INTERNAL NETWORK <i> / </i> 2003</em>
+      </span>
+    </a>
+    <div class="top-actions">
+      <div class="network-state"><span class="pulse-dot"></span><span>INTERNAL NETWORK<small>ВНУТРЕННЯЯ СЕТЬ</small></span></div>
+      <div class="top-divider"></div>
+      <div class="clock-wrap"><span class="clock-label">LOCAL TIME <small>МЕСТНОЕ ВРЕМЯ</small></span><time id="clock">--:--:--</time></div>
+      <button class="profile-button" type="button" data-page="system"><span class="profile-mark">V</span><span>OWNER ACCESS<small>ВЛАДЕЛЕЦ · ДОПУСК V</small></span><span class="chevron">⌄</span></button>
+    </div>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-topline"><span>WORKSPACE</span><span class="line"></span><span>01—07</span></div>
+      <div class="nav-group">
+        <p class="nav-caption">OVERVIEW <small>ОБЗОР</small></p>
+        <button class="nav active" data-page="dashboard"><span class="nav-icon">⌂</span><span class="nav-label">Dashboard<small>Главная панель</small></span><span class="nav-arrow">›</span></button>
+      </div>
+      <div class="nav-group">
+        <p class="nav-caption">ORGANIZATION <small>ОРГАНИЗАЦИЯ</small></p>
+        <button class="nav" data-page="directorates"><span class="nav-icon">▤</span><span class="nav-label">Directorates<small>Управления</small></span><span class="nav-arrow">›</span></button>
+        <button class="nav" data-page="international"><span class="nav-icon">◎</span><span class="nav-label">International<small>Международная сеть</small></span><span class="nav-arrow">›</span></button>
+      </div>
+      <div class="nav-group">
+        <p class="nav-caption">INFORMATION <small>ИНФОРМАЦИЯ</small></p>
+        <button class="nav" data-page="databases"><span class="nav-icon">⌕</span><span class="nav-label">Databases<small>Базы данных</small></span><span class="nav-arrow">›</span></button>
+        <button class="nav" data-page="archives"><span class="nav-icon">▧</span><span class="nav-label">Archives<small>Архивы</small></span><span class="nav-arrow">›</span></button>
+        <button class="nav" data-page="mail"><span class="nav-icon">✉</span><span class="nav-label">DAP Mail<small>Внутренняя почта</small></span><span class="nav-arrow">›</span></button>
+      </div>
+      <div class="nav-group">
+        <p class="nav-caption">ACCOUNT <small>УЧЁТНАЯ ЗАПИСЬ</small></p>
+        <button class="nav" data-page="system"><span class="nav-icon">⚙</span><span class="nav-label">System<small>Система</small></span><span class="nav-arrow">›</span></button>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="classification"><span class="class-icon">▣</span><span><b>INTERNAL USE ONLY</b><small>ТОЛЬКО ДЛЯ ВНУТРЕННЕГО ИСПОЛЬЗОВАНИЯ</small></span></div>
+        <div class="sidebar-foot"><span>BUILD 02.0</span><span>LOCAL PREVIEW</span></div>
+      </div>
+    </aside>
+    <main id="main" class="main" tabindex="-1"></main>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/core.js"></script>
+</body>
+</html>
