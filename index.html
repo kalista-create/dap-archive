@@ -1,27 +1,220 @@
+
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#171A1E"><title>DAP — Internal Network</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/core.css"></head><body>
-<div class="ambient"></div>
-<main id="loginScreen" class="login-screen"><section class="login-panel">
-<div class="seal large">✧</div><div class="eyebrow">CENTRAL ACCESS TERMINAL · 2003</div>
-<h1>DAP INTERNAL NETWORK<span class="ru">Внутренняя сеть ДАП</span></h1>
-<p>Department of Anomalous Phenomena<span class="ru">Департамент аномальных проявлений</span></p>
-<div class="rule"></div><h2>LOCAL PREVIEW ACCESS<span class="ru">ДОСТУП К ЛОКАЛЬНОЙ ВЕРСИИ</span></h2>
-<p class="muted">Authentication is not connected in this build. Continue without entering a password.<span class="ru">Авторизация в этой сборке не подключена. Продолжите без ввода пароля.</span></p>
-<button id="enterPreview" class="action primary">ENTER LOCAL PREVIEW<span class="ru">ОТКРЫТЬ ПРЕДПРОСМОТР</span></button>
-<div class="warning">! &nbsp; DEMONSTRATION ONLY — NO SECURE LOGIN<br>ДЕМОНСТРАЦИОННЫЙ РЕЖИМ — ЗАЩИЩЁННОГО ВХОДА НЕТ</div>
-<footer>BUILD 02.1 <span>RECORD YEAR 2003</span></footer></section></main>
-<div id="appShell" hidden>
-<header class="topbar"><a class="brand" href="#" id="home"><span class="seal">✧</span><span><b>DEPARTMENT OF ANOMALOUS PHENOMENA</b><small>Департамент аномальных проявлений</small><em>DAP INTERNAL NETWORK / 2003</em></span></a>
-<div class="top-actions"><span class="online">● LOCAL PREVIEW<small>ЛОКАЛЬНЫЙ ПРЕДПРОСМОТР</small></span><time id="clock">--:--:--</time><button data-page="profile" class="profile">OWNER PREVIEW · V</button></div><button id="mobileMenu" class="mobile">☰</button></header>
-<div class="layout"><aside class="sidebar" id="sidebar">
-<p class="caption">OVERVIEW <small>ОБЗОР</small></p><button class="nav active" data-page="dashboard">⌂ &nbsp; Dashboard <small>Главная панель</small></button>
-<p class="caption">ORGANIZATION <small>ОРГАНИЗАЦИЯ</small></p><button class="nav" data-page="directorates">▤ &nbsp; Directorates <small>Управления</small></button><button class="nav" data-page="international">◎ &nbsp; International <small>Международная сеть</small></button>
-<p class="caption">INFORMATION <small>ИНФОРМАЦИЯ</small></p><button class="nav" data-page="databases">⌕ &nbsp; Databases <small>Базы данных</small></button><button class="nav" data-page="archives">▧ &nbsp; Archives <small>Архивы</small></button><button class="nav" data-page="mail">✉ &nbsp; DAP Mail <small>Внутренняя почта</small></button>
-<p class="caption">ACCOUNT <small>УЧЁТНАЯ ЗАПИСЬ</small></p><button class="nav" data-page="profile">◉ &nbsp; User Profile <small>Профиль пользователя</small></button><button class="nav" data-page="system">⚙ &nbsp; System <small>Система</small></button>
-<div class="sidefoot">INTERNAL USE ONLY<br>ТОЛЬКО ДЛЯ ВНУТРЕННЕГО ИСПОЛЬЗОВАНИЯ<br><br>BUILD 02.1 · LOCAL PREVIEW</div></aside><main id="main" class="main"></main></div></div>
-<div id="toast" role="status" aria-live="polite"></div><script src="assets/js/core.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171A1E">
+
+  <title>DAP — Internal Network</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- MAIN STYLES -->
+  <link rel="stylesheet" href="core.css">
+</head>
+
+<body>
+
+  <div class="ambient"></div>
+
+  <!-- LOGIN SCREEN -->
+  <main id="loginScreen" class="login-screen">
+    <section class="login-panel">
+
+      <div class="seal large">✧</div>
+
+      <div class="eyebrow">
+        CENTRAL ACCESS TERMINAL · 2003
+      </div>
+
+      <h1>
+        DAP INTERNAL NETWORK
+        <span class="ru">Внутренняя сеть ДАП</span>
+      </h1>
+
+      <p>
+        Department of Anomalous Phenomena
+        <span class="ru">Департамент аномальных проявлений</span>
+      </p>
+
+      <div class="rule"></div>
+
+      <h2>
+        LOCAL PREVIEW ACCESS
+        <span class="ru">ДОСТУП К ЛОКАЛЬНОЙ ВЕРСИИ</span>
+      </h2>
+
+      <p class="muted">
+        Authentication is not connected in this build. Continue without entering a password.
+        <span class="ru">Авторизация в этой сборке не подключена. Продолжите без ввода пароля.</span>
+      </p>
+
+      <button id="enterPreview" class="action primary">
+        ENTER LOCAL PREVIEW
+        <span class="ru">ОТКРЫТЬ ПРЕДПРОСМОТР</span>
+      </button>
+
+      <div class="warning">
+        ! &nbsp; DEMONSTRATION ONLY — NO SECURE LOGIN
+        <br>
+        ДЕМОНСТРАЦИОННЫЙ РЕЖИМ — ЗАЩИЩЁННОГО ВХОДА НЕТ
+      </div>
+
+      <footer>
+        BUILD 02.1
+        <span>RECORD YEAR 2003</span>
+      </footer>
+
+    </section>
+  </main>
+
+
+  <!-- MAIN APPLICATION -->
+  <div id="appShell" hidden>
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+
+      <a class="brand" href="#" id="home">
+
+        <span class="seal">✧</span>
+
+        <span>
+          <b>DEPARTMENT OF ANOMALOUS PHENOMENA</b>
+          <small>Департамент аномальных проявлений</small>
+          <em>DAP INTERNAL NETWORK / 2003</em>
+        </span>
+
+      </a>
+
+      <div class="top-actions">
+
+        <span class="online">
+          ● LOCAL PREVIEW
+          <small>ЛОКАЛЬНЫЙ ПРЕДПРОСМОТР</small>
+        </span>
+
+        <time id="clock">--:--:--</time>
+
+        <button data-page="profile" class="profile">
+          OWNER PREVIEW · V
+        </button>
+
+      </div>
+
+      <button id="mobileMenu" class="mobile">
+        ☰
+      </button>
+
+    </header>
+
+
+    <!-- APPLICATION LAYOUT -->
+    <div class="layout">
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+
+        <p class="caption">
+          OVERVIEW
+          <small>ОБЗОР</small>
+        </p>
+
+        <button class="nav active" data-page="dashboard">
+          ⌂ &nbsp; Dashboard
+          <small>Главная панель</small>
+        </button>
+
+
+        <p class="caption">
+          ORGANIZATION
+          <small>ОРГАНИЗАЦИЯ</small>
+        </p>
+
+        <button class="nav" data-page="directorates">
+          ▤ &nbsp; Directorates
+          <small>Управления</small>
+        </button>
+
+        <button class="nav" data-page="international">
+          ◎ &nbsp; International
+          <small>Международная сеть</small>
+        </button>
+
+
+        <p class="caption">
+          INFORMATION
+          <small>ИНФОРМАЦИЯ</small>
+        </p>
+
+        <button class="nav" data-page="databases">
+          ⌕ &nbsp; Databases
+          <small>Базы данных</small>
+        </button>
+
+        <button class="nav" data-page="archives">
+          ▧ &nbsp; Archives
+          <small>Архивы</small>
+        </button>
+
+        <button class="nav" data-page="mail">
+          ✉ &nbsp; DAP Mail
+          <small>Внутренняя почта</small>
+        </button>
+
+
+        <p class="caption">
+          ACCOUNT
+          <small>УЧЁТНАЯ ЗАПИСЬ</small>
+        </p>
+
+        <button class="nav" data-page="profile">
+          ◉ &nbsp; User Profile
+          <small>Профиль пользователя</small>
+        </button>
+
+        <button class="nav" data-page="system">
+          ⚙ &nbsp; System
+          <small>Система</small>
+        </button>
+
+
+        <div class="sidefoot">
+          INTERNAL USE ONLY
+          <br>
+          ТОЛЬКО ДЛЯ ВНУТРЕННЕГО ИСПОЛЬЗОВАНИЯ
+          <br><br>
+          BUILD 02.1 · LOCAL PREVIEW
+        </div>
+
+      </aside>
+
+
+      <!-- PAGE CONTENT -->
+      <main id="main" class="main"></main>
+
+    </div>
+
+  </div>
+
+
+  <!-- NOTIFICATIONS -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+
+  <!-- MAIN SCRIPT -->
+  <script src="core.js"></script>
+
+</body>
+</html>
