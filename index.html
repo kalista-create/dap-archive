@@ -207,7 +207,7 @@ tr:hover td{background:#171e21}
     <div class="demo-profiles">
      <button onclick="demoLogin('DAP-0142')">СОТРУДНИК · I</button>
      <button onclick="demoLogin('DAP-0271')">ИССЛЕДОВАТЕЛЬ · III</button>
-     <button onclick="demoLogin('DAP-0001')">РУКОВОДСТВО · V</button>
+     <button onclick="demoLogin('DAP-0001')">АДМИНИСТРАТИВНЫЙ · III</button>
     </div>
     <p class="tiny" style="line-height:1.7;margin-top:11px">ДЕМО-ВХОД НЕ ТРЕБУЕТ ПАРОЛЯ. ДАННЫЕ НЕ ЯВЛЯЮТСЯ КАНОНИЧЕСКИМИ.</p>
    </div>
@@ -245,7 +245,7 @@ tr:hover td{background:#171e21}
 const profiles={
  "DAP-0142":{name:"Алексей Воронцов",role:"Сотрудник оперативного состава",dept:"Оперативный сектор",level:1,job:"Специалист",initials:"АВ"},
  "DAP-0271":{name:"Мария Северина",role:"Научный сотрудник",dept:"Научно-исследовательский сектор",level:3,job:"Старший исследователь",initials:"МС"},
- "DAP-0001":{name:"Служебный профиль",role:"Представитель руководства",dept:"Административный сектор",level:5,job:"Руководящий состав",initials:"РУ"}
+ "DAP-0001":{name:"Служебный профиль",role:"Представитель руководства",dept:"Административный сектор",level:3,job:"Административный сотрудник",initials:"АС"}
 };
 let current=null, currentPage="dashboard";
 const pageNames={dashboard:["Главная панель","Сводная информация и текущие уведомления"],personnel:["Личный состав","Реестр персонала и служебные карточки"],objects:["Учёт объектов","Регистрационные сведения и доступные материалы"],operations:["Операции","Оперативная деятельность и служебные отчёты"],research:["Исследования","Научно-исследовательские материалы"],archive:["Архив документов","Документы, распоряжения и внутренние записи"],profile:["Мой профиль","Сведения об активной учётной записи"]};
@@ -259,7 +259,7 @@ function register(e){e.preventDefault();const n=document.getElementById('regName
 function toast(msg){const root=document.getElementById('toastRoot');root.innerHTML='<div class="toast">'+msg+'</div>';setTimeout(()=>root.innerHTML='',3800)}
 function navigate(page){currentPage=page;document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));renderPage()}
 function pageHead(page){let d=pageNames[page];return `<div class="page-head"><div><div class="eyebrow">ДАП / INTERNAL INFORMATION SYSTEM</div><h1>${d[0]}</h1><p>${d[1]}</p></div><div class="page-code">DOCUMENT CLASS: INTERNAL<br>ACCESS LEVEL: ${current.level}<br>RECORD: ${new Date().toISOString().slice(0,10)}</div></div>`}
-function renderPage(){let c=document.getElementById('mainContent');let html=pageHead(currentPage);if(currentPage==='dashboard')html+=dashboard();if(currentPage==='personnel')html+=personnel();if(currentPage==='objects')html+=objects();if(currentPage==='operations')html+=operations();if(currentPage==='research')html+=research();if(currentPage==='archive')html+=archive();if(currentPage==='profile')html+=profile();c.innerHTML=html}
+function renderPage(){let c=document.getElementById('mainContent');let html=pageHead(currentPage);if(currentPage==='dashboard')html+=dashboard();if(currentPage==='personnel')html+=personnel();if(currentPage==='objects')html+=objects();if(currentPage==='operations')html+=operations();if(currentPage==='research')html+=research();if(currentPage==='archive')html+=archive();if(currentPage==='profile')html+=profile();c.innerHTML=html;c.querySelectorAll('.doc-open').forEach(button=>button.addEventListener('click',()=>openDoc(button.dataset.doc)));}
 function dashboard(){return `
 <div class="status-strip"><span>СОСТОЯНИЕ СИСТЕМЫ: <b style="color:#8eaa98">НОРМА</b></span><span>АКТИВНЫЙ СЕАНС: <b>ДА</b></span><span>ПОЛЬЗОВАТЕЛЬ: <b>${current.name}</b></span><span>ДОПУСК: <b>${current.level}</b></span></div>
 <div class="grid">
@@ -286,7 +286,21 @@ function personnel(){return `<div class="card"><div class="card-title"><h3>РЕ�
 function objects(){return `<div class="grid"><div class="card fullrow"><div class="card-title"><h3>РЕЕСТР ОБЪЕКТОВ</h3><span>OBJECT REGISTRY</span></div><div class="searchbar"><input id="objectSearch" placeholder="Поиск по регистрационному номеру..." oninput="filterTable('objectTable',this.value)"></div><div class="table-wrap"><table id="objectTable"><thead><tr><th>REGISTRATION ID</th><th>КАТЕГОРИЯ</th><th>СТАТУС</th><th>ДАТА ОБНОВЛЕНИЯ</th><th>ДОСТУП</th></tr></thead><tbody><tr><td class="mono">OBJ-0000</td><td>Демонстрационная запись</td><td><span class="pill amber">НЕ ЗАПОЛНЕНО</span></td><td>—</td><td><span class="pill">LEVEL I</span></td></tr></tbody></table></div><p class="tiny" style="margin-top:16px">РЕЕСТР ПОДГОТОВЛЕН ДЛЯ ПОСЛЕДУЮЩЕГО ЗАПОЛНЕНИЯ КАНОНИЧЕСКИМИ ДАННЫМИ.</p></div></div>`}
 function operations(){return `<div class="grid"><div class="card half"><div class="card-title"><h3>ОПЕРАЦИОННЫЙ ЖУРНАЛ</h3><span>OPERATION LOG</span></div><div class="list-row"><div><strong>Нет зарегистрированных операций</strong><small>ОЖИДАЕТ ПОДКЛЮЧЕНИЯ ДАННЫХ</small></div><span class="pill amber">EMPTY</span></div></div><div class="card half"><div class="card-title"><h3>СЛУЖЕБНЫЕ СООБЩЕНИЯ</h3><span>FIELD NOTICES</span></div><p class="muted" style="font-size:11px;line-height:1.8">На данный момент в демонстрационной среде отсутствуют активные оперативные уведомления.</p></div></div>`}
 function research(){let allowed=current.level>=3;return `<div class="grid"><div class="card half"><div class="card-title"><h3>НАУЧНЫЙ РЕЕСТР</h3><span>RESEARCH DATABASE</span></div><p class="muted" style="font-size:11px;line-height:1.8">Раздел предназначен для хранения исследовательских материалов, лабораторных протоколов и аналитических отчётов.</p><span class="pill ${allowed?'green':'amber'}">${allowed?'ACCESS GRANTED':'LIMITED ACCESS'}</span></div><div class="card half ${allowed?'':'locked'}"><div class="card-title"><h3>ЛАБОРАТОРНЫЕ ПРОТОКОЛЫ</h3><span>LAB REPORTS</span></div>${allowed?'<p class="muted" style="font-size:11px;line-height:1.8">Демонстрационный раздел открыт. Материалы ещё не добавлены.</p>':'<p class="muted" style="font-size:11px;line-height:1.8">Для просмотра раздела требуется уровень допуска III или выше.</p><div class="lock-note">▣ ACCESS RESTRICTED / LEVEL III REQUIRED</div>'}</div></div>`}
-function archive(){let docs=[["DEMO-0001","Регламент обращения с внутренней документацией","Общие положения по работе с документами внутренней сети.","Доступно"],["DEMO-0002","Порядок использования информационной системы","Правила использования служебной информационной среды.","Доступно"],["ARC-RESTRICTED","Материалы особого хранения","Содержание документа скрыто до подтверждения соответствующего уровня допуска.","Ограничено"]];return `<div class="card"><div class="card-title"><h3>ЦЕНТРАЛЬНЫЙ АРХИВ</h3><span>DOCUMENT ARCHIVE</span></div><div class="searchbar"><input id="docSearch" placeholder="Поиск по названию или номеру документа..." oninput="filterDocs(this.value)"></div><div id="docs">${docs.map((d,i)=>`<div class="doc ${i===2?'locked':''}" data-search="${(d[0]+' '+d[1]).toLowerCase()}"><div class="doc-head"><span class="tiny">${d[0]}</span><span class="pill ${i===2?'red':'green'}">${d[3]}</span></div><h4>${d[1]}</h4><p>${d[2]}</p>${i===2?'<div class="lock-note">▣ ДОСТУП ОГРАНИЧЕН / RESTRICTED FILE</div>':'<button class="text-btn" style="margin-top:12px" onclick="openDoc(\\''+d[0]+'\\')">ОТКРЫТЬ ДОКУМЕНТ →</button>'}</div>`).join('')}</div></div>`}
+function archive(){
+ let docs=[
+  ["DEMO-0001","Регламент обращения с внутренней документацией","Общие положения по работе с документами внутренней сети.","Доступно"],
+  ["DEMO-0002","Порядок использования информационной системы","Правила использования служебной информационной среды.","Доступно"],
+  ["ARC-RESTRICTED","Материалы особого хранения","Содержание документа скрыто до подтверждения соответствующего уровня допуска.","Ограничено"]
+ ];
+ let html='<div class="card"><div class="card-title"><h3>ЦЕНТРАЛЬНЫЙ АРХИВ</h3><span>DOCUMENT ARCHIVE</span></div><div class="searchbar"><input id="docSearch" placeholder="Поиск по названию или номеру документа..." oninput="filterDocs(this.value)"></div><div id="docs">';
+ docs.forEach((d,i)=>{
+  html+='<div class="doc '+(i===2?'locked':'')+'" data-search="'+(d[0]+' '+d[1]).toLowerCase()+'"><div class="doc-head"><span class="tiny">'+d[0]+'</span><span class="pill '+(i===2?'red':'green')+'">'+d[3]+'</span></div><h4>'+d[1]+'</h4><p>'+d[2]+'</p>';
+  if(i===2){html+='<div class="lock-note">▣ ДОСТУП ОГРАНИЧЕН / RESTRICTED FILE</div>';}
+  else{html+='<button type="button" class="text-btn doc-open" style="margin-top:12px" data-doc="'+d[0]+'">ОТКРЫТЬ ДОКУМЕНТ →</button>';}
+  html+='</div>';
+ });
+ return html+'</div></div>';
+}
 function profile(){return `<div class="profile-banner"><div class="profile-avatar">${current.initials}</div><div><div class="tiny">ACTIVE PERSONNEL ACCOUNT</div><h2>${current.name}</h2><p>${current.role}</p></div><span class="pill green" style="margin-left:auto">SESSION ACTIVE</span></div><div class="grid" style="margin-top:15px"><div class="card half"><div class="tiny">PERSONNEL ID</div><div class="value" style="font:21px var(--mono);margin-top:12px">${Object.keys(profiles).find(k=>profiles[k]===current)}</div></div><div class="card half"><div class="tiny">CLEARANCE LEVEL</div><div class="value" style="font:21px var(--mono);margin-top:12px">LEVEL ${current.level}</div></div><div class="card half"><div class="tiny">POSITION / ДОЛЖНОСТЬ</div><p style="font-size:13px">${current.job}</p></div><div class="card half"><div class="tiny">DEPARTMENT / ПОДРАЗДЕЛЕНИЕ</div><p style="font-size:13px">${current.dept}</p></div></div>`}
 function filterTable(id,q){let rows=document.querySelectorAll('#'+id+' tbody tr');rows.forEach(r=>r.style.display=r.innerText.toLowerCase().includes(q.toLowerCase())?'':'none')}
 function filterDocs(q){document.querySelectorAll('#docs .doc').forEach(d=>d.style.display=d.dataset.search.includes(q.toLowerCase())?'':'none')}
