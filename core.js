@@ -1095,12 +1095,20 @@ if (sessionStorage.getItem('dapPreview') === '1') {
 let selectedPersonnel = null;
 
 const personnel = [
+  ['DAP-001','Oliver Grant',48,'CA','Руководитель центрального управления','V','portraits/DAP-001-oliver-grant.jpg'],
   ['DAP-002','Ethan Cole',43,'CA','Заместитель руководителя центрального управления','V','portraits/DAP-002-sophie-weber.jpg'],
+  ['DAP-003','Nathaniel Brooks',41,'OP','Директор оперативной деятельности','IV','portraits/DAP-003-nathaniel-brooks.jpg'],
   ['DAP-004','Adrian Keller',46,'RS','Директор научных исследований','IV','portraits/DAP-004-evelyn-shaw.jpg'],
+  ['DAP-005','Marcus Reed',45,'SEC','Директор управления безопасности','IV','portraits/DAP-005-marcus-reed.jpg'],
+  ['DAP-006','Thomas Adler',52,'CD','Директор управления содержания','IV','portraits/DAP-006-thomas-adler.jpg'],
   ['DAP-007','Noah Fischer',39,'IC','Директор внутреннего контроля','IV','portraits/DAP-007-claire-whitaker.jpg'],
+  ['DAP-008','Gabriel Costa',44,'MD','Директор медицинского обеспечения','IV','portraits/DAP-008-gabriel-costa.jpg'],
   ['DAP-009','Sophie Weber',32,'OP','Оперативный сотрудник','III','portraits/DAP-009-ethan-cole.jpg'],
+  ['DAP-010','Maya Bennett',29,'RS','Научный аналитик','III','portraits/DAP-010-maya-bennett.jpg'],
   ['DAP-011','Evelyn Shaw',37,'SEC','Руководитель службы безопасности','III','portraits/DAP-011-adrian-keller.jpg'],
+  ['DAP-012','Isabelle Laurent',31,'MD','Медицинский сотрудник','III','portraits/DAP-012-isabelle-laurent.jpg'],
   ['DAP-013','Claire Whitaker',40,'CD','Специалист по содержанию объектов','III','portraits/DAP-013-noah-fischer.jpg'],
+  ['DAP-014','Elena Moreau',36,'AD','Кадровый координатор','III','portraits/DAP-014-elena-moreau.jpg'],
   ['DAP-015','Amelia Hayes',28,'RAD','Архивариус','III','portraits/DAP-015-lucas-bennett.jpg'],
   ['DAP-016','Lucas Bennett',27,'IC','Специалист по внутреннему контролю','III','portraits/DAP-016-amelia-hayes.jpg']
 ];
