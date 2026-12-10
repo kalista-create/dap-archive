@@ -4541,3 +4541,726 @@ objectRegistryStylesV07.textContent = `
 document.head.appendChild(objectRegistryStylesV07);
 
 /* END BUILD 07.0 */
+
+/* =========================================================
+   DAP BUILD 08.0 — MAIN FACILITY PORTAL
+   Three integrated sections on the main dashboard.
+   Central Complex / Research Complex / International Network
+   RECORD YEAR: 2003
+========================================================= */
+
+let selectedFacilitySectionV08 = null;
+let selectedFacilityFloorV08 = 1;
+let selectedFacilityRoomV08 = null;
+let selectedFacilitySubjectV08 = null;
+
+/* ---------------------------------------------------------
+   IMAGE PATHS
+   Add the actual photographs to /images/ at the final
+   visual-material stage. Missing images remain marked.
+--------------------------------------------------------- */
+
+const facilityImagesV08 = {
+  central: 'images/central-complex.jpg',
+  research: 'images/research-complex.jpg',
+  international: 'images/international-network.jpg'
+};
+
+/* ---------------------------------------------------------
+   CENTRAL COMPLEX — ROOM DIRECTORY
+--------------------------------------------------------- */
+
+const centralFloorsV08 = [
+  {n:1,name:'Вестибюль и административный приём',zone:'Общественный и административный уровень'},
+  {n:2,name:'Административные службы',zone:'Управленческий сектор'},
+  {n:3,name:'Медицинский сектор',zone:'Медицинское обеспечение'},
+  {n:4,name:'Сектор наблюдения',zone:'Наблюдение и содержание'},
+  {n:5,name:'Исследовательский сектор I',zone:'Лабораторная деятельность'},
+  {n:6,name:'Исследовательский сектор II',zone:'Лабораторная деятельность'},
+  {n:7,name:'Экспериментальный сектор',zone:'Контролируемые исследования'},
+  {n:8,name:'Архивный и аналитический сектор',zone:'Документация и анализ'},
+  {n:9,name:'Изолированный исследовательский сектор',zone:'Специальный режим доступа'},
+  {n:10,name:'Центральное руководство',zone:'Руководство комплекса'}
+];
+
+const centralRoomsV08 = [
+  {id:'CC-01-001',floor:1,name:'Главный вестибюль',type:'Общественная зона',status:'Действует',access:'I',desc:'Основная точка входа. Регистрация посетителей и первичная проверка документов.'},
+  {id:'CC-01-002',floor:1,name:'Пост первичного контроля',type:'Безопасность',status:'Действует',access:'II',desc:'Проверка удостоверений и контроль доступа.'},
+  {id:'CC-01-003',floor:1,name:'Зал ожидания',type:'Общественная зона',status:'Действует',access:'I',desc:'Зона ожидания для сотрудников и посетителей.'},
+  {id:'CC-01-004',floor:1,name:'Приёмная административного отдела',type:'Административная зона',status:'Действует',access:'II',desc:'Приём служебных обращений и передача документов.'},
+
+  {id:'CC-02-001',floor:2,name:'Кадровый отдел',type:'Административная зона',status:'Действует',access:'III',desc:'Кадровый учёт, назначения и личные дела.'},
+  {id:'CC-02-002',floor:2,name:'Отдел внутренней документации',type:'Административная зона',status:'Действует',access:'III',desc:'Обработка распоряжений и ведомственной переписки.'},
+  {id:'CC-02-003',floor:2,name:'Конференц-зал 2А',type:'Переговорная',status:'Действует',access:'III',desc:'Совещания руководителей отделов.'},
+
+  {id:'CC-03-001',floor:3,name:'Медицинская приёмная',type:'Медицинская зона',status:'Действует',access:'III',desc:'Первичный осмотр сотрудников и субъектов.'},
+  {id:'CC-03-002',floor:3,name:'Диагностическая лаборатория',type:'Медицинская зона',status:'Действует',access:'IV',desc:'Диагностические исследования и регистрация результатов.'},
+  {id:'CC-03-003',floor:3,name:'Палата кратковременного наблюдения',type:'Медицинская зона',status:'Действует',access:'IV',desc:'Временное размещение после медицинских процедур.'},
+
+  {id:'CC-04-001',floor:4,name:'Пост наблюдения 4А',type:'Контрольная зона',status:'Действует',access:'IV',desc:'Контроль помещений сектора и обработка сигналов.'},
+  {id:'CC-04-017',floor:4,name:'Камера экспериментального наблюдения № 01',type:'Экспериментальная камера',status:'Занято',access:'IV',subject:'DAP-SUB-2003-0041',desc:'Изолированное помещение для длительного наблюдения за субъектом. Видеофиксация и журнал поведения.'},
+  {id:'CC-04-018',floor:4,name:'Камера экспериментального наблюдения № 02',type:'Экспериментальная камера',status:'Свободно',access:'IV',desc:'Резервная камера для размещения субъектов под непрерывным наблюдением.'},
+  {id:'CC-04-019',floor:4,name:'Комната медицинского сопровождения',type:'Медицинская зона',status:'Действует',access:'IV',desc:'Медицинские осмотры субъектов сектора.'},
+
+  {id:'CC-05-001',floor:5,name:'Биологическая лаборатория 5А',type:'Лаборатория',status:'Действует',access:'IV',desc:'Исследование биологических образцов.'},
+  {id:'CC-05-002',floor:5,name:'Лаборатория аналитической диагностики',type:'Лаборатория',status:'Действует',access:'IV',desc:'Сравнительный анализ результатов наблюдений.'},
+  {id:'CC-05-021',floor:5,name:'Экспериментальная камера № 03',type:'Экспериментальная камера',status:'Занято',access:'IV',subject:'DAP-SUB-2003-0058',desc:'Проведение исследовательских процедур и регистрация реакций субъекта.'},
+
+  {id:'CC-06-001',floor:6,name:'Химическая лаборатория',type:'Лаборатория',status:'Действует',access:'IV',desc:'Работа с лабораторными составами и реагентами.'},
+  {id:'CC-06-002',floor:6,name:'Комната подготовки образцов',type:'Лаборатория',status:'Действует',access:'III',desc:'Подготовка, маркировка и передача образцов.'},
+  {id:'CC-06-003',floor:6,name:'Хранилище лабораторных материалов',type:'Хранилище',status:'Действует',access:'IV',desc:'Учёт и хранение исследовательских материалов.'},
+
+  {id:'CC-07-001',floor:7,name:'Камера контролируемого испытания № 01',type:'Экспериментальная камера',status:'Занято',access:'V',subject:'DAP-SUB-2003-0063',desc:'Изолированное помещение для контролируемых испытаний. Результаты передаются в RS.'},
+  {id:'CC-07-002',floor:7,name:'Камера контролируемого испытания № 02',type:'Экспериментальная камера',status:'Свободно',access:'V',desc:'Резервная камера с отдельным контуром наблюдения.'},
+  {id:'CC-07-003',floor:7,name:'Пульт экспериментального контроля',type:'Контрольная зона',status:'Действует',access:'V',desc:'Наблюдение за процедурами и регистрация показателей.'},
+
+  {id:'CC-08-001',floor:8,name:'Центральный архив исследований',type:'Архив',status:'Действует',access:'IV',desc:'Хранение исследовательских отчётов и материалов.'},
+  {id:'CC-08-002',floor:8,name:'Аналитический отдел',type:'Рабочая зона',status:'Действует',access:'IV',desc:'Систематизация результатов и подготовка заключений.'},
+  {id:'CC-08-003',floor:8,name:'Хранилище видеоматериалов',type:'Архив',status:'Действует',access:'IV',desc:'Хранение записей наблюдения и видеоматериалов.'},
+
+  {id:'CC-09-001',floor:9,name:'Изолированная камера № 01',type:'Специальная камера',status:'Занято',access:'V',subject:'DAP-SUB-2003-0072',desc:'Помещение специального режима для субъекта, требующего ограниченного контакта.'},
+  {id:'CC-09-002',floor:9,name:'Изолированная камера № 02',type:'Специальная камера',status:'Занято',access:'V',subject:'DAP-SUB-2003-0084',desc:'Изолированное помещение с отдельным контуром наблюдения.'},
+  {id:'CC-09-003',floor:9,name:'Пост специального наблюдения',type:'Контрольная зона',status:'Действует',access:'V',desc:'Контроль состояния изолированных помещений.'},
+
+  {id:'CC-10-001',floor:10,name:'Кабинет главного администратора',type:'Руководство',status:'Действует',access:'V',desc:'Рабочий кабинет главного администратора ДАП.'},
+  {id:'CC-10-002',floor:10,name:'Зал закрытых совещаний',type:'Руководство',status:'Действует',access:'V',desc:'Совещания центрального руководства.'},
+  {id:'CC-10-003',floor:10,name:'Секретариат центрального руководства',type:'Административная зона',status:'Действует',access:'V',desc:'Регистрация распоряжений и организация работы руководства.'}
+];
+
+/* DEMONSTRATION SUBJECT RECORDS */
+
+const centralSubjectsV08 = {
+  'DAP-SUB-2003-0041': {
+    id:'DAP-SUB-2003-0041',name:'Субъект 0041',status:'Под наблюдением',
+    room:'CC-04-017',date:'14.02.2003',access:'IV',
+    appearance:'Внешние данные внесены в закрытую карточку. Требуется актуализация фотоматериалов.',
+    condition:'Состояние стабильное на момент последней зарегистрированной проверки.',
+    observation:'Непрерывное наблюдение. Контакт с персоналом ограничен утверждённым протоколом.',
+    experiments:'Зарегистрированы исследовательские процедуры. Подробные протоколы доступны сотрудникам с соответствующим допуском.',
+    history:'Текущее размещение: CC-04-017. Предыдущие перемещения не внесены в демонстрационную запись.'
+  },
+  'DAP-SUB-2003-0058': {
+    id:'DAP-SUB-2003-0058',name:'Субъект 0058',status:'Под наблюдением',
+    room:'CC-05-021',date:'03.04.2003',access:'IV',
+    appearance:'Описание внешности содержится в индивидуальной карточке субъекта.',
+    condition:'Требуется регулярный медицинский контроль.',
+    observation:'Плановое наблюдение с регистрацией изменений поведения.',
+    experiments:'Проведены лабораторные исследования. Результаты зарегистрированы в материалах RS.',
+    history:'Текущее размещение: CC-05-021.'
+  },
+  'DAP-SUB-2003-0063': {
+    id:'DAP-SUB-2003-0063',name:'Субъект 0063',status:'Под экспериментальным наблюдением',
+    room:'CC-07-001',date:'19.05.2003',access:'V',
+    appearance:'Внешние характеристики доступны в визуальном приложении к досье.',
+    condition:'Состояние требует усиленного контроля.',
+    observation:'Непрерывная регистрация показателей во время процедур.',
+    experiments:'Экспериментальный протокол активен. Допуск к подробным результатам ограничен.',
+    history:'Текущее размещение: CC-07-001.'
+  },
+  'DAP-SUB-2003-0072': {
+    id:'DAP-SUB-2003-0072',name:'Субъект 0072',status:'Изолирован',
+    room:'CC-09-001',date:'11.07.2003',access:'V',
+    appearance:'Фотоматериалы отсутствуют в текущей версии карточки.',
+    condition:'Медицинское состояние контролируется отдельным подразделением.',
+    observation:'Наблюдение без прямого контакта, если иное не утверждено руководством.',
+    experiments:'Активные процедуры не отображаются в общем доступе.',
+    history:'Текущее размещение: CC-09-001.'
+  },
+  'DAP-SUB-2003-0084': {
+    id:'DAP-SUB-2003-0084',name:'Субъект 0084',status:'Изолирован',
+    room:'CC-09-002',date:'28.09.2003',access:'V',
+    appearance:'Визуальная карточка требует дополнения.',
+    condition:'Состояние уточняется медицинским подразделением.',
+    observation:'Усиленное наблюдение. Все изменения фиксируются в журнале.',
+    experiments:'Экспериментальная активность определяется отдельными распоряжениями.',
+    history:'Текущее размещение: CC-09-002.'
+  }
+};
+
+/* ---------------------------------------------------------
+   RESEARCH COMPLEX
+--------------------------------------------------------- */
+
+const researchFloorsV08 = [
+  {n:1,name:'Административно-подготовительный уровень',rooms:[
+    ['RS-01-001','Приёмная исследовательского отдела','Административная зона'],
+    ['RS-01-002','Кабинет директора RS','Руководство'],
+    ['RS-01-003','Комната подготовки персонала','Служебная зона'],
+    ['RS-01-004','Отдел исследовательской документации','Документация']
+  ]},
+  {n:2,name:'Лабораторный уровень',rooms:[
+    ['RS-02-001','Биологическая лаборатория','Лаборатория'],
+    ['RS-02-002','Аналитическая лаборатория','Лаборатория'],
+    ['RS-02-003','Химическая лаборатория','Лаборатория'],
+    ['RS-02-004','Хранилище образцов','Хранилище']
+  ]},
+  {n:3,name:'Экспериментальный уровень',rooms:[
+    ['RS-03-001','Экспериментальная камера № 01','Экспериментальная зона'],
+    ['RS-03-002','Экспериментальная камера № 02','Экспериментальная зона'],
+    ['RS-03-003','Комната контроля процедур','Контрольная зона'],
+    ['RS-03-004','Изолированное помещение','Изолированная зона']
+  ]}
+];
+
+/* ---------------------------------------------------------
+   INTERNATIONAL NETWORK
+--------------------------------------------------------- */
+
+const branchDistributionV08 = [
+  {type:'A',count:21,staff:48,description:'Полноценный филиал с расширенной инфраструктурой.'},
+  {type:'B',count:21,staff:26,description:'Региональный филиал со стандартным набором подразделений.'},
+  {type:'C',count:14,staff:11,description:'Компактное подразделение с ограниченным штатом.'},
+  {type:'D',count:4,staff:3,description:'Малое представительство с минимальным персоналом.'}
+];
+
+const networkRegionsV08 = [
+  ['Европа','EUROPE','Региональная координация и филиальная сеть.'],
+  ['Азия','ASIA','Региональная координация и филиальная сеть.'],
+  ['Северная Америка','NORTH AMERICA','Региональная координация и филиальная сеть.'],
+  ['Южная Америка','SOUTH AMERICA','Региональная координация и филиальная сеть.'],
+  ['Африка','AFRICA','Региональная координация и филиальная сеть.'],
+  ['Океания','OCEANIA','Региональная координация и филиальная сеть.']
+];
+
+/* ---------------------------------------------------------
+   MAIN PAGE — THREE VISUAL SECTIONS
+--------------------------------------------------------- */
+
+const dashboardBeforeFacilityV08 = dashboard;
+
+dashboard = function() {
+  if (selectedFacilitySectionV08) return facilitySectionViewV08();
+
+  const original = dashboardBeforeFacilityV08();
+
+  const cards = [
+    {
+      id:'central',
+      code:'CC · CENTRAL FACILITY',
+      title:'Центральный комплекс',
+      description:'Главное здание ДАП, два крыла, десять этажей, служебные помещения и специальные сектора.',
+      image:facilityImagesV08.central,
+      facts:'10 ЭТАЖЕЙ · 2 КРЫЛА'
+    },
+    {
+      id:'research',
+      code:'RS · RESEARCH COMPLEX',
+      title:'Исследовательский комплекс',
+      description:'Лаборатории, исследовательские проекты, экспериментальные зоны и хранилища материалов.',
+      image:facilityImagesV08.research,
+      facts:'3 УРОВНЯ · НАУЧНЫЕ ПОДРАЗДЕЛЕНИЯ'
+    },
+    {
+      id:'international',
+      code:'INT · INTERNATIONAL NETWORK',
+      title:'Международная сеть',
+      description:'Шестьдесят филиалов, региональная координация и распределение подразделений по типам.',
+      image:facilityImagesV08.international,
+      facts:'60 ФИЛИАЛОВ · 4 ТИПА'
+    }
+  ];
+
+  const hub = `
+    <section class="facility-hub">
+      <div class="facility-hub-heading">
+        <span>03 / ИНФРАСТРУКТУРА ДАП</span>
+        <h2>Комплексы и подразделения</h2>
+        <p>Основные элементы физической и международной структуры Департамента.</p>
+      </div>
+      <div class="facility-hub-grid">
+        ${cards.map(card => `
+          <button class="facility-hub-card" data-facility-open="${card.id}">
+            <div class="facility-hub-image">
+              <img src="${card.image}" alt="${card.title}" onerror="this.style.display='none';this.parentElement.classList.add('image-missing')">
+              <span class="facility-image-note">ФОТОМАТЕРИАЛ БУДЕТ ДОБАВЛЕН</span>
+              <span class="facility-image-code">${card.code}</span>
+            </div>
+            <div class="facility-hub-content">
+              <h3>${card.title}</h3>
+              <p>${card.description}</p>
+              <div class="facility-hub-footer"><span>${card.facts}</span><b>ОТКРЫТЬ РАЗДЕЛ ↗</b></div>
+            </div>
+          </button>
+        `).join('')}
+      </div>
+    </section>
+  `;
+
+  return original.replace(
+    '<div class="grid">',
+    '<div class="grid">' + hub
+  );
+};
+
+/* ---------------------------------------------------------
+   SECTION ROUTING — STAYS INSIDE THE MAIN PAGE
+--------------------------------------------------------- */
+
+function facilitySectionViewV08() {
+  if (selectedFacilitySubjectV08) return facilitySubjectViewV08();
+  if (selectedFacilityRoomV08) return facilityRoomViewV08();
+
+  if (selectedFacilitySectionV08 === 'central') return centralComplexViewV08();
+  if (selectedFacilitySectionV08 === 'research') return researchComplexViewV08();
+  if (selectedFacilitySectionV08 === 'international') return internationalNetworkViewV08();
+
+  return '';
+}
+
+function facilityBackButtonV08(label='К ОБЩЕЙ ГЛАВНОЙ') {
+  return `<button class="facility-back" data-facility-back>${label} ←</button>`;
+}
+
+function facilityImageV08(src, alt, cls='facility-detail-image') {
+  return `
+    <div class="${cls}">
+      <img src="${src}" alt="${alt}" onerror="this.style.display='none';this.parentElement.classList.add('image-missing')">
+      <span>ФОТОМАТЕРИАЛ НЕ ЗАГРУЖЕН</span>
+    </div>
+  `;
+}
+
+/* ---------------------------------------------------------
+   CENTRAL COMPLEX VIEW
+--------------------------------------------------------- */
+
+function centralComplexViewV08() {
+  const floor = centralFloorsV08.find(x => x.n === selectedFacilityFloorV08);
+  const rooms = centralRoomsV08.filter(x => x.floor === selectedFacilityFloorV08);
+
+  return `
+    <div class="facility-page">
+      ${facilityBackButtonV08()}
+      <section class="facility-page-hero">
+        ${facilityImageV08(facilityImagesV08.central,'Центральный комплекс','facility-hero-image')}
+        <div class="facility-page-hero-copy">
+          <span>CC · MAIN FACILITY · 2003</span>
+          <h2>Центральный комплекс</h2>
+          <p>Главное административное сооружение Департамента. Центральное руководство, служебные подразделения, медицинские и специальные сектора.</p>
+          <div class="facility-facts"><b>10 ЭТАЖЕЙ</b><b>2 КРЫЛА</b><b>ЗАКРЫТАЯ ТЕРРИТОРИЯ</b></div>
+        </div>
+      </section>
+
+      <section class="facility-panel">
+        <div class="facility-section-heading"><span>01 / ТЕРРИТОРИЯ</span><h3>Структура комплекса</h3></div>
+        <div class="central-site-map-v08">
+          <article><span>WEST WING</span><b>Западное крыло</b><small>2 этажа · Административные службы</small></article>
+          <article class="main-building"><span>MAIN BUILDING</span><strong>10</strong><b>Главное здание</b><small>Центральный корпус</small></article>
+          <article><span>EAST WING</span><b>Восточное крыло</b><small>2 этажа · Служебные подразделения</small></article>
+          <div class="site-annex">ДОПОЛНИТЕЛЬНЫЕ КОРПУСА · ТЕХНИЧЕСКИЕ ЗОНЫ · КОНТРОЛЬ ПЕРИМЕТРА</div>
+        </div>
+      </section>
+
+      <section class="facility-panel">
+        <div class="facility-section-heading"><span>02 / ГЛАВНОЕ ЗДАНИЕ</span><h3>Этажи и помещения</h3></div>
+        <div class="facility-floor-layout">
+          <div class="facility-floor-list">
+            ${centralFloorsV08.slice().reverse().map(f=>`
+              <button data-facility-floor="${f.n}" class="${f.n===selectedFacilityFloorV08?'selected':''}">
+                <b>${String(f.n).padStart(2,'0')}</b><span>${f.name}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="facility-floor-rooms">
+            <div class="facility-floor-heading"><span>LEVEL ${String(floor.n).padStart(2,'0')}</span><h3>${floor.name}</h3><p>${floor.zone}</p></div>
+            <div class="facility-room-grid">
+              ${rooms.map(r=>`
+                <button class="facility-room-card ${r.subject?'subject-room':''}" data-facility-room="${r.id}">
+                  <span>${r.id}</span><b>${r.name}</b><small>${r.type}</small>
+                  <em>${r.status}</em>
+                  ${r.subject?'<strong>СВЯЗАНОЕ ДОСЬЕ СУБЪЕКТА ↗</strong>':''}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="facility-panel">
+        <div class="facility-section-heading"><span>03 / БОКОВЫЕ КОРПУСА</span><h3>Крылья комплекса</h3></div>
+        <div class="facility-wing-grid">
+          <article><span>WEST WING · W</span><h4>Западное крыло</h4><p>Два этажа. Административные и вспомогательные помещения.</p><small>ДЕТАЛЬНЫЙ ПЛАН БУДЕТ ДОБАВЛЕН</small></article>
+          <article><span>EAST WING · E</span><h4>Восточное крыло</h4><p>Два этажа. Служебные подразделения и инфраструктура.</p><small>ДЕТАЛЬНЫЙ ПЛАН БУДЕТ ДОБАВЛЕН</small></article>
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+/* ---------------------------------------------------------
+   ROOM DETAIL
+--------------------------------------------------------- */
+
+function facilityRoomViewV08() {
+  const room = centralRoomsV08.find(x=>x.id===selectedFacilityRoomV08);
+  if (!room) return centralComplexViewV08();
+
+  return `
+    <div class="facility-page">
+      ${facilityBackButtonV08('К ЭТАЖУ')}
+      <section class="facility-detail-header">
+        <span>${room.id} · ЭТАЖ ${room.floor}</span>
+        <h2>${room.name}</h2>
+        <p>${room.type} · ${room.status}</p>
+      </section>
+      <div class="facility-detail-grid">
+        <section class="facility-panel">
+          <div class="facility-section-heading"><span>СВЕДЕНИЯ</span><h3>Паспорт помещения</h3></div>
+          <dl class="facility-dl">
+            <dt>Код</dt><dd>${room.id}</dd>
+            <dt>Расположение</dt><dd>Главное здание · ${room.floor} этаж</dd>
+            <dt>Назначение</dt><dd>${room.type}</dd>
+            <dt>Статус</dt><dd>${room.status}</dd>
+            <dt>Уровень допуска</dt><dd>${room.access}</dd>
+            <dt>Ответственные управления</dt><dd>${room.subject?'RS / CD / MD':'Согласно назначению помещения'}</dd>
+          </dl>
+          <p>${room.desc}</p>
+        </section>
+        <section class="facility-panel">
+          <div class="facility-section-heading"><span>ФОТОАРХИВ</span><h3>Материалы помещения</h3></div>
+          ${facilityImageV08('images/rooms/'+room.id+'.jpg',room.name)}
+        </section>
+      </div>
+      ${room.subject?`
+        <section class="facility-subject-link">
+          <div><span>СВЯЗАННАЯ ЗАПИСЬ</span><h3>Субъект размещён в данном помещении</h3><p>${room.subject}</p></div>
+          <button data-facility-subject="${room.subject}">ОТКРЫТЬ ДОСЬЕ ↗</button>
+        </section>
+      `:''}
+    </div>
+  `;
+}
+
+/* ---------------------------------------------------------
+   SUBJECT DOSSIER
+--------------------------------------------------------- */
+
+function facilitySubjectViewV08() {
+  const s = centralSubjectsV08[selectedFacilitySubjectV08];
+  if (!s) return centralComplexViewV08();
+
+  return `
+    <div class="facility-page">
+      ${facilityBackButtonV08('К ПОМЕЩЕНИЮ '+s.room)}
+      <section class="facility-detail-header subject-header">
+        <span>ЗАКРЫТАЯ КАРТОЧКА · SUBJECT RECORD</span>
+        <h2>${s.id}</h2>
+        <p>${s.name} · ${s.status}</p>
+      </section>
+      <div class="facility-detail-grid">
+        <section class="facility-panel">
+          <div class="facility-section-heading"><span>ВИЗУАЛЬНАЯ ИДЕНТИФИКАЦИЯ</span><h3>Фотоматериалы</h3></div>
+          ${facilityImageV08('images/subjects/'+s.id+'.jpg','Визуальная запись субъекта')}
+        </section>
+        <section class="facility-panel">
+          <div class="facility-section-heading"><span>01 / ИДЕНТИФИКАЦИЯ</span><h3>Регистрационные сведения</h3></div>
+          <dl class="facility-dl">
+            <dt>Код субъекта</dt><dd>${s.id}</dd>
+            <dt>Дата регистрации</dt><dd>${s.date}</dd>
+            <dt>Текущее помещение</dt><dd>${s.room}</dd>
+            <dt>Статус</dt><dd>${s.status}</dd>
+            <dt>Допуск к записи</dt><dd>${s.access}</dd>
+          </dl>
+        </section>
+      </div>
+      <div class="facility-subject-sections">
+        <article><span>02 / ВНЕШНИЕ ДАННЫЕ</span><p>${s.appearance}</p></article>
+        <article><span>03 / МЕДИЦИНСКОЕ СОСТОЯНИЕ</span><p>${s.condition}</p></article>
+        <article><span>04 / НАБЛЮДЕНИЕ</span><p>${s.observation}</p></article>
+        <article><span>05 / ИССЛЕДОВАНИЯ</span><p>${s.experiments}</p></article>
+        <article><span>06 / ИСТОРИЯ СОДЕРЖАНИЯ</span><p>${s.history}</p></article>
+      </div>
+      <div class="facility-disclaimer">ДЕМОНСТРАЦИОННАЯ ЗАПИСЬ. ТЕХНИЧЕСКОЕ РАЗГРАНИЧЕНИЕ ДОСТУПА В СТАТИЧЕСКОЙ ВЕРСИИ НЕ РЕАЛИЗОВАНО.</div>
+    </div>
+  `;
+}
+
+/* ---------------------------------------------------------
+   RESEARCH COMPLEX VIEW
+--------------------------------------------------------- */
+
+function researchComplexViewV08() {
+  return `
+    <div class="facility-page">
+      ${facilityBackButtonV08()}
+      <section class="facility-page-hero">
+        ${facilityImageV08(facilityImagesV08.research,'Исследовательский комплекс','facility-hero-image')}
+        <div class="facility-page-hero-copy">
+          <span>RS · RESEARCH COMPLEX · 2003</span>
+          <h2>Исследовательский комплекс</h2>
+          <p>Научно-исследовательская инфраструктура ДАП. Лаборатории, экспериментальные помещения, хранилища и административные службы.</p>
+          <div class="facility-facts"><b>3 УРОВНЯ</b><b>ЛАБОРАТОРИИ</b><b>ЭКСПЕРИМЕНТАЛЬНЫЕ ЗОНЫ</b></div>
+        </div>
+      </section>
+      <section class="facility-panel">
+        <div class="facility-section-heading"><span>01 / СТРУКТУРА</span><h3>Функциональное распределение</h3></div>
+        <div class="facility-research-floors">
+          ${researchFloorsV08.map(f=>`
+            <article>
+              <span>УРОВЕНЬ ${String(f.n).padStart(2,'0')}</span>
+              <h3>${f.name}</h3>
+              <div class="facility-research-room-list">
+                ${f.rooms.map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span><small>${r[2]}</small></div>`).join('')}
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      </section>
+      <section class="facility-panel">
+        <div class="facility-section-heading"><span>02 / ПОДРАЗДЕЛЕНИЯ</span><h3>Основные направления</h3></div>
+        <div class="facility-wing-grid">
+          <article><span>RS / BIOLOGY</span><h4>Биологические исследования</h4><p>Исследование зарегистрированных биологических материалов и образцов.</p></article>
+          <article><span>RS / ANALYTICS</span><h4>Аналитические исследования</h4><p>Систематизация данных и подготовка исследовательских заключений.</p></article>
+          <article><span>RS / EXPERIMENTAL</span><h4>Экспериментальное направление</h4><p>Контролируемые процедуры и регистрация результатов наблюдения.</p></article>
+          <article><span>RS / STORAGE</span><h4>Хранилища</h4><p>Учёт и хранение образцов, материалов и исследовательской документации.</p></article>
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+/* ---------------------------------------------------------
+   INTERNATIONAL NETWORK VIEW
+--------------------------------------------------------- */
+
+function internationalNetworkViewV08() {
+  return `
+    <div class="facility-page">
+      ${facilityBackButtonV08()}
+      <section class="facility-page-hero">
+        ${facilityImageV08(facilityImagesV08.international,'Международная сеть','facility-hero-image')}
+        <div class="facility-page-hero-copy">
+          <span>INT · INTERNATIONAL NETWORK · 2003</span>
+          <h2>Международная сеть</h2>
+          <p>Система филиалов Департамента, региональная координация и распределение служебных подразделений.</p>
+          <div class="facility-facts"><b>60 ФИЛИАЛОВ</b><b>6 РЕГИОНОВ</b><b>1720 СОТРУДНИКОВ</b></div>
+        </div>
+      </section>
+      <section class="facility-panel">
+        <div class="facility-section-heading"><span>01 / РАСПРЕДЕЛЕНИЕ</span><h3>Типы филиалов</h3></div>
+        <div class="facility-branch-types">
+          ${branchDistributionV08.map(b=>`
+            <article>
+              <span>ТИП ${b.type}</span><strong>${b.count}</strong>
+              <b>ФИЛИАЛОВ</b><small>${b.staff} СОТРУДНИКОВ / ШТАТ</small>
+              <p>${b.description}</p>
+            </article>
+          `).join('')}
+        </div>
+        <div class="facility-network-total"><span>ОБЩАЯ ШТАТНАЯ ЧИСЛЕННОСТЬ</span><strong>1 720</strong></div>
+      </section>
+      <section class="facility-panel">
+        <div class="facility-section-heading"><span>02 / ГЕОГРАФИЯ</span><h3>Региональная структура</h3></div>
+        <div class="facility-regions">
+          ${networkRegionsV08.map((r,i)=>`
+            <article><span>0${i+1} · ${r[1]}</span><h3>${r[0]}</h3><p>${r[2]}</p><small>СПИСОК ФИЛИАЛОВ БУДЕТ ПОДКЛЮЧЁН</small></article>
+          `).join('')}
+        </div>
+      </section>
+      <div class="facility-disclaimer">ГЕОГРАФИЧЕСКИЕ ТОЧКИ И ИНДИВИДУАЛЬНЫЕ ПАСПОРТА 60 ФИЛИАЛОВ БУДУТ ДОБАВЛЕНЫ ОТДЕЛЬНЫМ ЭТАПОМ. РАСПРЕДЕЛЕНИЕ ПО ТИПАМ СООТВЕТСТВУЕТ УТВЕРЖДЁННОЙ СТРУКТУРЕ.</div>
+    </div>
+  `;
+}
+
+/* ---------------------------------------------------------
+   EVENT BINDING
+--------------------------------------------------------- */
+
+function bindFacilityControlsV08() {
+  document.querySelectorAll('[data-facility-open]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      selectedFacilitySectionV08=btn.dataset.facilityOpen;
+      selectedFacilityRoomV08=null;
+      selectedFacilitySubjectV08=null;
+      render();
+    });
+  });
+
+  document.querySelectorAll('[data-facility-floor]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      selectedFacilityFloorV08=Number(btn.dataset.facilityFloor);
+      render();
+    });
+  });
+
+  document.querySelectorAll('[data-facility-room]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      selectedFacilityRoomV08=btn.dataset.facilityRoom;
+      selectedFacilitySubjectV08=null;
+      render();
+    });
+  });
+
+  document.querySelectorAll('[data-facility-subject]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      selectedFacilitySubjectV08=btn.dataset.facilitySubject;
+      render();
+    });
+  });
+
+  document.querySelectorAll('[data-facility-back]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(selectedFacilitySubjectV08){
+        const s=centralSubjectsV08[selectedFacilitySubjectV08];
+        selectedFacilitySubjectV08=null;
+        selectedFacilityRoomV08=s?s.room:null;
+      } else if(selectedFacilityRoomV08){
+        selectedFacilityRoomV08=null;
+      } else {
+        selectedFacilitySectionV08=null;
+      }
+      render();
+    });
+  });
+}
+
+/* ---------------------------------------------------------
+   STYLES
+--------------------------------------------------------- */
+
+const facilityStylesV08=document.createElement('style');
+facilityStylesV08.textContent=`
+.facility-hub{grid-column:1/-1;padding:22px;border:1px solid #536069;background:linear-gradient(145deg,#252e33,#1c2327);margin-bottom:4px}
+.facility-hub-heading>span,.facility-section-heading>span{font:9px var(--mono);letter-spacing:1.5px;color:#bda176}
+.facility-hub-heading h2{font-size:20px;margin:9px 0;color:#e0ddd5}
+.facility-hub-heading p{font-size:12px;color:#aeb7b8;margin-bottom:18px}
+.facility-hub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.facility-hub-card{padding:0;text-align:left;border:1px solid #4a555b;background:#20272b;color:#d5d7d1;cursor:pointer;min-width:0;transition:border-color .2s,transform .2s}
+.facility-hub-card:hover{border-color:#b99b6a;transform:translateY(-2px)}
+.facility-hub-image{height:170px;position:relative;overflow:hidden;background:linear-gradient(135deg,#303b40,#171e22);border-bottom:1px solid #59636a}
+.facility-hub-image img,.facility-detail-image img,.facility-hero-image img{width:100%;height:100%;object-fit:cover;display:block}
+.facility-hub-image.image-missing:after,.facility-detail-image.image-missing:after,.facility-hero-image.image-missing:after{content:'ФОТОМАТЕРИАЛ НЕ ЗАГРУЖЕН';position:absolute;inset:0;display:grid;place-items:center;color:#bda176;font:9px var(--mono);letter-spacing:1px;background:repeating-linear-gradient(135deg,#252e33,#252e33 12px,#20272b 12px,#20272b 24px)}
+.facility-image-note{position:absolute;right:8px;bottom:8px;padding:5px 7px;background:#111a;color:#d0b080;font:7px var(--mono)}
+.facility-image-code{position:absolute;left:10px;top:10px;padding:6px 8px;background:#151b20d9;color:#c3a477;font:8px var(--mono)}
+.facility-hub-content{padding:15px}
+.facility-hub-content h3{font-size:16px;margin:0 0 8px}
+.facility-hub-content p{font-size:11px;line-height:1.6;color:#aeb7b8;min-height:54px}
+.facility-hub-footer{display:flex;justify-content:space-between;gap:8px;align-items:center;padding-top:12px;border-top:1px solid #3d484e}
+.facility-hub-footer span{font:8px var(--mono);color:#929da0}
+.facility-hub-footer b{font:8px var(--mono);color:#c3a477}
+.facility-page{display:grid;gap:16px;animation:dbAppear .3s ease both}
+.facility-back{justify-self:start;padding:10px 13px;background:#252e33;border:1px solid #59636a;color:#c3a477;cursor:pointer;font:9px var(--mono)}
+.facility-page-hero{display:grid;grid-template-columns:1fr 1fr;min-height:230px;border:1px solid #536069;background:#20272b}
+.facility-hero-image{position:relative;min-height:230px;overflow:hidden;background:linear-gradient(135deg,#303b40,#171e22)}
+.facility-page-hero-copy{padding:24px;align-self:center}
+.facility-page-hero-copy>span{font:9px var(--mono);color:#bda176;letter-spacing:1.4px}
+.facility-page-hero-copy h2{font-size:24px;margin:12px 0 8px;color:#e0ddd5}
+.facility-page-hero-copy p{font-size:12px;line-height:1.7;color:#aeb7b8}
+.facility-facts{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.facility-facts b{padding:7px 8px;border:1px solid #59636a;color:#c3a477;font:8px var(--mono)}
+.facility-panel{padding:19px;border:1px solid #424c52;background:#20272b;min-width:0}
+.facility-section-heading{margin-bottom:15px}
+.facility-section-heading h3{font-size:17px;color:#e0ddd5;margin:7px 0 0}
+.central-site-map-v08{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:9px}
+.central-site-map-v08 article{display:flex;flex-direction:column;justify-content:center;gap:8px;min-height:125px;padding:15px;border:1px solid #59636a;background:#252e33}
+.central-site-map-v08 article>span,.facility-wing-grid article>span{font:9px var(--mono);color:#bda176}
+.central-site-map-v08 article>b{font-size:13px}
+.central-site-map-v08 article small{font-size:10px;color:#929da0}
+.central-site-map-v08 .main-building{text-align:center;border-color:#8b7656;background:linear-gradient(145deg,#343b3d,#242b2f)}
+.central-site-map-v08 .main-building strong{font:40px var(--mono);color:#d0b080}
+.site-annex{grid-column:1/-1;text-align:center;padding:12px;border:1px dashed #59636a;color:#929da0;font:8px var(--mono)}
+.facility-floor-layout{display:grid;grid-template-columns:minmax(180px,.7fr) 2fr;gap:13px}
+.facility-floor-list{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}
+.facility-floor-list button{display:flex;align-items:center;gap:8px;text-align:left;padding:9px;background:#252e33;border:1px solid #414d53;color:#c4c9c7;cursor:pointer}
+.facility-floor-list button b{font:15px var(--mono);color:#bda176}
+.facility-floor-list button span{font-size:9px}
+.facility-floor-list button.selected{border-color:#b99b6a;background:#343630}
+.facility-floor-rooms{padding:14px;border:1px solid #4a555b;background:#1c2327;min-width:0}
+.facility-floor-heading{padding-bottom:12px;border-bottom:1px solid #3c464c;margin-bottom:12px}
+.facility-floor-heading span{font:9px var(--mono);color:#bda176}
+.facility-floor-heading h3{font-size:16px;margin:6px 0}
+.facility-floor-heading p{font-size:10px;color:#929da0}
+.facility-room-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.facility-room-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px;background:#252e33;border:1px solid #414d53;color:#d4d6d1;text-align:left;cursor:pointer;min-width:0}
+.facility-room-card:hover{border-color:#b99b6a}
+.facility-room-card>span{font:8px var(--mono);color:#bda176}
+.facility-room-card>b{font-size:11px;line-height:1.4}
+.facility-room-card small,.facility-room-card em{font-size:9px;color:#929da0;font-style:normal}
+.facility-room-card.subject-room{border-left:3px solid #9b7657}
+.facility-room-card>strong{font:8px var(--mono);color:#c3a477}
+.facility-wing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.facility-wing-grid article{padding:16px;border:1px solid #4b555a;background:#252e33}
+.facility-wing-grid h4{margin:8px 0}
+.facility-wing-grid p{font-size:11px;line-height:1.6;color:#aeb7b8}
+.facility-wing-grid small{font:8px var(--mono);color:#858f92}
+.facility-detail-header{padding:22px;border:1px solid #59636a;background:linear-gradient(110deg,#293238,#20272c)}
+.facility-detail-header>span{font:9px var(--mono);color:#bda176}
+.facility-detail-header h2{font-size:23px;margin:10px 0}
+.facility-detail-header p{font-size:11px;color:#aeb7b8}
+.facility-detail-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}
+.facility-dl{display:grid;grid-template-columns:minmax(120px,.7fr) 1.3fr;gap:9px 12px;margin:16px 0}
+.facility-dl dt{font-size:10px;color:#929da0}
+.facility-dl dd{margin:0;font-size:11px;color:#d0d2cd}
+.facility-panel>p{font-size:12px;line-height:1.7;color:#b7bfbd}
+.facility-detail-image{position:relative;min-height:190px;overflow:hidden;background:linear-gradient(135deg,#303b40,#171e22)}
+.facility-detail-image>span{position:absolute;inset:0;display:grid;place-items:center;color:#bda176;font:9px var(--mono);pointer-events:none}
+.facility-detail-image:not(.image-missing)>span{display:none}
+.facility-subject-link{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px;border:1px solid #8b7656;background:#2a2d2a}
+.facility-subject-link span{font:9px var(--mono);color:#c3a477}
+.facility-subject-link h3{font-size:14px;margin:7px 0}
+.facility-subject-link p{font:9px var(--mono);color:#aeb7b8}
+.facility-subject-link button{padding:11px;background:#8b7656;border:0;color:#15191b;font:9px var(--mono);cursor:pointer}
+.facility-subject-sections{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.facility-subject-sections article{padding:16px;border:1px solid #424c52;background:#20272b}
+.facility-subject-sections span{font:9px var(--mono);color:#bda176}
+.facility-subject-sections p{font-size:11px;line-height:1.7;color:#b7bfbd;margin-top:9px}
+.facility-disclaimer{padding:11px;border:1px solid #4b555a;color:#929da0;font:8px var(--mono);line-height:1.7}
+.facility-research-floors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.facility-research-floors>article{padding:14px;border:1px solid #4b555a;background:#252e33}
+.facility-research-floors>article>span{font:8px var(--mono);color:#bda176}
+.facility-research-floors h3{font-size:13px;min-height:36px}
+.facility-research-room-list{display:grid;gap:7px}
+.facility-research-room-list div{display:grid;gap:3px;padding:8px;background:#1c2327}
+.facility-research-room-list b{font:8px var(--mono);color:#bda176}
+.facility-research-room-list span{font-size:10px}
+.facility-research-room-list small{font-size:8px;color:#929da0}
+.facility-branch-types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.facility-branch-types article{padding:14px;border:1px solid #4b555a;background:#252e33;display:flex;flex-direction:column;gap:6px}
+.facility-branch-types article>span{font:9px var(--mono);color:#bda176}
+.facility-branch-types strong{font:30px var(--mono);color:#d0b080}
+.facility-branch-types article>b,.facility-branch-types small{font:8px var(--mono);color:#929da0}
+.facility-branch-types p{font-size:10px;line-height:1.5;color:#aeb7b8}
+.facility-network-total{display:flex;justify-content:space-between;align-items:center;padding:13px;margin-top:10px;border:1px solid #59636a}
+.facility-network-total span{font:9px var(--mono);color:#929da0}
+.facility-network-total strong{font:24px var(--mono);color:#d0b080}
+.facility-regions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.facility-regions article{padding:14px;border:1px solid #4b555a;background:#252e33}
+.facility-regions article>span{font:8px var(--mono);color:#bda176}
+.facility-regions h3{font-size:14px;margin:8px 0}
+.facility-regions p{font-size:10px;color:#aeb7b8}
+.facility-regions small{font:7px var(--mono);color:#858f92}
+@media(max-width:850px){.facility-hub-grid{grid-template-columns:1fr 1fr}.facility-floor-layout{grid-template-columns:1fr}.facility-research-floors{grid-template-columns:1fr}.facility-branch-types{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.facility-hub-grid,.facility-page-hero,.central-site-map-v08,.facility-room-grid,.facility-wing-grid,.facility-detail-grid,.facility-subject-sections,.facility-regions{grid-template-columns:1fr}.facility-hub-image{height:145px}.facility-page-hero-copy{padding:17px}.facility-floor-list{grid-template-columns:1fr 1fr}.facility-dl{grid-template-columns:1fr;gap:4px}.facility-dl dd{margin-bottom:7px}.facility-subject-link{align-items:flex-start;flex-direction:column}.site-annex{grid-column:auto}}
+`;
+document.head.appendChild(facilityStylesV08);
+
+/* ---------------------------------------------------------
+   ROUTER WRAPPER
+   The three facilities remain inside the dashboard.
+--------------------------------------------------------- */
+
+const renderBeforeFacilityV08 = render;
+
+render = function() {
+  if (active === 'dashboard' && selectedFacilitySectionV08) {
+    $('#main').innerHTML = `
+      ${header('dashboard')}
+      ${facilitySectionViewV08()}
+      <div class="bottom">DEPARTMENT OF ANOMALOUS PHENOMENA · BUILD 08.0 · RECORD YEAR 2003</div>
+    `;
+    document.querySelectorAll('.nav').forEach(button=>{
+      button.classList.toggle('active',button.dataset.page==='dashboard');
+    });
+    bindFacilityControlsV08();
+    if(innerWidth<=760) $('#sidebar').classList.remove('open');
+    return;
+  }
+
+  renderBeforeFacilityV08();
+
+  if(active==='dashboard') bindFacilityControlsV08();
+};
+
+go('dashboard');
+
+/* END BUILD 08.0 */
