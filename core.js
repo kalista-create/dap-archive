@@ -3382,3 +3382,1045 @@ personnelProfiles['DAP-016'] = {
 };
 
 /* END BUILD 05.3 */
+
+/* =========================================================
+   DAP-02 · OBJECT REGISTRY
+   BUILD 06.0
+   ========================================================= */
+
+const objectRecordsV06 = [
+  {
+    id: 'DAP-OBJ-001',
+    name: 'Объект «Зеркало»',
+    designation: 'MIRROR',
+    classification: 'C-2',
+    category: 'Пространственное искажение',
+    status: 'СОДЕРЖИТСЯ',
+    location: 'Центральный комплекс · Корпус C · Помещение 04',
+    directorate: 'CD',
+    registration: '14 февраля 1998 года',
+    discovery: '11 февраля 1998 года',
+    origin: 'Манчестер, Великобритания',
+    threat: 'Уровень опасности не установлен',
+    description: `Предмет представляет собой прямоугольное настенное зеркало
+    в деревянной раме тёмного цвета. Внешние повреждения
+    отсутствуют. Размеры соответствуют стандартному
+    интерьерному зеркалу.
+
+    При наблюдении за отражением отмечаются
+    периодические расхождения между движениями
+    наблюдателя и отображаемого изображения.
+
+    В отдельных случаях отражение продолжает
+    движение после прекращения действий наблюдателя.`,
+    properties: `Зафиксировано несоответствие временной последовательности
+    движений отражения и оригинала.
+
+    Частота проявлений нестабильна. Прямой зависимости
+    от освещения, температуры помещения и продолжительности
+    наблюдения не выявлено.`,
+    containment: `Объект размещён в изолированном помещении
+    с постоянным искусственным освещением.
+
+    Доступ разрешён сотрудникам CD и RS
+    при наличии допуска не ниже III.
+
+    Использование зеркальных поверхностей
+    в помещении запрещено.`,
+    research: `Проведено 17 наблюдений с участием сотрудников
+    исследовательского управления.
+
+    Полученные результаты не позволяют установить
+    устойчивую закономерность проявлений.
+
+    Продолжение наблюдений разрешено.`,
+    incidents: `22 августа 2001 года зарегистрировано
+    кратковременное расхождение отражения
+    с движениями наблюдателя.
+
+    Пострадавших нет. Нарушений целостности
+    помещения не выявлено.`,
+    documents: ['RS-98-014 · Первичный протокол наблюдения',
+                'CD-01-088 · Регламент содержания',
+                'RS-01-221 · Отчёт о повторном проявлении']
+  },
+
+  {
+    id: 'DAP-OBJ-002',
+    name: 'Объект «Тихий звон»',
+    designation: 'SILENT BELL',
+    classification: 'O-1',
+    category: 'Акустическое проявление',
+    status: 'ПОД НАБЛЮДЕНИЕМ',
+    location: 'Филиал B-014 · Специальное хранилище',
+    directorate: 'RS',
+    registration: '6 июня 1999 года',
+    discovery: '3 июня 1999 года',
+    origin: 'Бристоль, Великобритания',
+    threat: 'Ограниченное воздействие',
+    description: `Объект представляет собой небольшой металлический
+    колокольчик без видимых производственных маркировок.
+
+    При механическом воздействии звуковой сигнал
+    не регистрируется обычными средствами наблюдения.
+
+    Вместе с тем лица, находящиеся в непосредственной
+    близости, сообщают о восприятии короткого
+    высокочастотного звона.`,
+    properties: `Акустическое проявление не фиксируется
+    стандартными измерительными приборами.
+
+    Субъективное восприятие звука сохраняется
+    на расстоянии до нескольких метров.
+
+    Индивидуальная чувствительность наблюдателей
+    различается.`,
+    containment: `Объект хранится в закрытом металлическом контейнере.
+
+    Испытания проводятся только в звукоизолированном
+    помещении под наблюдением медицинского сотрудника.
+
+    Самостоятельное взаимодействие с объектом запрещено.`,
+    research: `Проведено 9 контролируемых испытаний.
+
+    Установлено, что восприятие проявления
+    не зависит от физического состояния колокольчика.
+
+    Дальнейшие исследования приостановлены
+    до получения дополнительного заключения MD.`,
+    incidents: `17 ноября 2002 года один из наблюдателей
+    сообщил о продолжительном звуковом ощущении
+    после завершения испытания.
+
+    Медицинское обследование проведено.
+    Долговременных последствий не обнаружено.`,
+    documents: ['RS-99-061 · Акт регистрации',
+                'MD-02-174 · Медицинское заключение',
+                'RS-02-199 · Протокол испытаний']
+  },
+
+  {
+    id: 'DAP-OBJ-003',
+    name: 'Объект «Пепельный след»',
+    designation: 'ASH TRACE',
+    classification: 'M-2',
+    category: 'Биологическое проявление',
+    status: 'СОДЕРЖИТСЯ',
+    location: 'Центральный комплекс · Корпус D · Камера 12',
+    directorate: 'CD',
+    registration: '19 сентября 2000 года',
+    discovery: '16 сентября 2000 года',
+    origin: 'Лидс, Великобритания',
+    threat: 'Требует дополнительной оценки',
+    description: `Объект представляет собой совокупность
+    серых порошкообразных частиц, обнаруженных
+    на поверхности заброшенного жилого помещения.
+
+    Частицы сохраняют внешний вид обычного пепла,
+    однако их структура не соответствует
+    исследованным бытовым материалам.`,
+    properties: `При контакте с органическими поверхностями
+    наблюдается образование тонкого серого налёта.
+
+    Скорость распространения зависит от типа
+    контактирующего материала.
+
+    При стандартной температуре помещения
+    самостоятельное перемещение частиц не отмечено.`,
+    containment: `Хранение осуществляется в герметичном
+    лабораторном контейнере.
+
+    Все манипуляции выполняются сотрудниками RS
+    с использованием защитного оборудования.
+
+    Перемещение за пределы лабораторного сектора
+    требует письменного разрешения CD.`,
+    research: `Выполнено исследование химического состава
+    и структуры частиц.
+
+    Результаты стандартного анализа оказались
+    недостаточными для установления происхождения.
+
+    Запланировано проведение дополнительных тестов.`,
+    incidents: `4 мая 2002 года зафиксировано повреждение
+    внешнего упаковочного контейнера.
+
+    Распространения материала за пределы
+    лабораторного стола не произошло.
+
+    Контейнер заменён, процедура хранения пересмотрена.`,
+    documents: ['RS-00-203 · Первичная регистрация',
+                'CD-02-047 · Акт проверки хранения',
+                'RS-02-115 · Лабораторный отчёт']
+  },
+
+  {
+    id: 'DAP-OBJ-004',
+    name: 'Объект «Пустая комната»',
+    designation: 'EMPTY ROOM',
+    classification: 'C-3',
+    category: 'Пространственное проявление',
+    status: 'ИЗОЛИРОВАН',
+    location: 'Филиал A-006 · Подземный сектор',
+    directorate: 'CD',
+    registration: '2 декабря 2001 года',
+    discovery: '29 ноября 2001 года',
+    origin: 'Гамбург, Германия',
+    threat: 'Повышенное внимание при контакте',
+    description: `Объект представляет собой отдельное помещение
+    внутри административного здания филиала.
+
+    Его внутренние размеры не соответствуют
+    внешним параметрам помещения, в котором
+    расположена входная дверь.
+
+    Стандартные измерения не позволяют установить
+    точную конфигурацию внутреннего пространства.`,
+    properties: `При визуальном наблюдении внутреннее пространство
+    выглядит пустым.
+
+    Изменение положения входной двери относительно
+    внешней стены не приводит к изменению
+    наблюдаемых внутренних параметров.
+
+    Продолжительность пребывания внутри помещения
+    ограничена действующим регламентом.`,
+    containment: `Вход в помещение закрыт и опечатан.
+
+    Доступ разрешается только исследовательской группе
+    RS по письменному согласованию с CD.
+
+    Самостоятельное проникновение запрещено.
+    Постоянное наблюдение ведётся дистанционно.`,
+    research: `Проведены первичные измерения и фотодокументация.
+
+    Полученные данные противоречат стандартной
+    геометрической модели помещения.
+
+    Полное исследование временно приостановлено.`,
+    incidents: `12 января 2002 года зарегистрировано
+    несоответствие показаний двух измерительных приборов.
+
+    Причина расхождения не установлена.
+    Вход в помещение после события не осуществлялся.`,
+    documents: ['CD-01-301 · Акт изоляции',
+                'RS-01-344 · Протокол измерений',
+                'IC-02-018 · Проверка соблюдения режима']
+  }
+];
+
+let selectedObjectV06 = null;
+
+/* OBJECT REGISTRY CATALOG */
+
+function objectRegistryIndexV06() {
+  const cards = objectRecordsV06.map(object => `
+    <button class="object-card"
+      data-object="${object.id}"
+      data-search="${[
+        object.id,
+        object.name,
+        object.designation,
+        object.classification,
+        object.category,
+        object.status,
+        object.location,
+        object.directorate
+      ].join(' ').toLowerCase()}">
+
+      <span class="object-card-top">
+        <span>${object.id}</span>
+        <span class="object-class">${object.classification}</span>
+      </span>
+
+      <strong>${object.name}</strong>
+      <span class="object-designation">${object.designation}</span>
+
+      <span class="object-category">${object.category}</span>
+
+      <span class="object-card-bottom">
+        <span>${object.directorate}</span>
+        <span class="object-status">${object.status}</span>
+      </span>
+    </button>
+  `).join('');
+
+  return `
+    <div class="object-registry">
+
+      <div class="object-summary">
+        <div>
+          <span class="eyebrow-left">DAP-02 · CENTRAL OBJECT REGISTER</span>
+          <h2>Реестр аномальных объектов</h2>
+          <p>
+            Централизованный учёт зарегистрированных объектов,
+            их классификации, мест содержания и истории наблюдений.
+          </p>
+        </div>
+
+        <div class="object-count">
+          <strong>${objectRecordsV06.length}</strong>
+          <span>ЗАПИСЕЙ В РЕЕСТРЕ</span>
+        </div>
+      </div>
+
+      <div class="object-toolbar">
+        <label for="objectSearch">ПОИСК ПО РЕЕСТРУ</label>
+        <input id="objectSearch" type="search"
+          placeholder="Номер, название, код или категория...">
+
+        <select id="objectClassFilter">
+          <option value="">Все классификации</option>
+          <option value="C">C · Пространственные</option>
+          <option value="O">O · Код O</option>
+          <option value="M">M · Код M</option>
+        </select>
+
+        <select id="objectStatusFilter">
+          <option value="">Все статусы</option>
+          <option value="СОДЕРЖИТСЯ">Содержится</option>
+          <option value="ПОД НАБЛЮДЕНИЕМ">Под наблюдением</option>
+          <option value="ИЗОЛИРОВАН">Изолирован</option>
+          <option value="УТРАТИЛ СТАТУС">Утратил статус</option>
+        </select>
+
+        <span id="objectResults" class="object-results">
+          ${objectRecordsV06.length} ЗАПИСЕЙ
+        </span>
+      </div>
+
+      <div class="object-grid" id="objectGrid">
+        ${cards}
+      </div>
+
+      <div class="object-registry-note">
+        <strong>СЛУЖЕБНОЕ ПРИМЕЧАНИЕ</strong>
+        <p>
+          Доступ к отдельным сведениям определяется уровнем допуска
+          пользователя и действующими ведомственными ограничениями.
+        </p>
+      </div>
+
+    </div>
+  `;
+}
+
+/* OBJECT DOSSIER */
+
+function objectDetailV06(id) {
+  const object = objectRecordsV06.find(item => item.id === id);
+
+  if (!object) {
+    selectedObjectV06 = null;
+    return objectRegistryIndexV06();
+  }
+
+  const documents = object.documents.map((doc, index) => `
+    <div class="object-document">
+      <span>${String(index + 1).padStart(2, '0')}</span>
+      <strong>${doc}</strong>
+      <small>ЗАПИСЬ В АРХИВЕ</small>
+    </div>
+  `).join('');
+
+  return `
+    <div class="object-dossier">
+
+      <button class="object-back" id="objectBack">
+        ← ВЕРНУТЬСЯ К РЕЕСТРУ
+      </button>
+
+      <section class="object-file">
+
+        <header class="object-file-header">
+          <div>
+            <span class="eyebrow-left">
+              DAP-02 · ${object.id} · 2003
+            </span>
+
+            <h2>${object.name}</h2>
+            <span class="object-designation">${object.designation}</span>
+          </div>
+
+          <div class="object-stamp">
+            DAP
+            <span>OBJECT<br>RECORD</span>
+          </div>
+        </header>
+
+        <div class="object-file-status">
+          <span>${object.classification}</span>
+          <strong>${object.status}</strong>
+        </div>
+
+        <section class="object-section">
+          <h3>01 · ОБЩИЕ СВЕДЕНИЯ</h3>
+
+          <dl class="object-data">
+            <dt>Регистрационный номер</dt>
+            <dd>${object.id}</dd>
+
+            <dt>Условное обозначение</dt>
+            <dd>${object.designation}</dd>
+
+            <dt>Дата регистрации</dt>
+            <dd>${object.registration}</dd>
+
+            <dt>Дата обнаружения</dt>
+            <dd>${object.discovery}</dd>
+
+            <dt>Место обнаружения</dt>
+            <dd>${object.origin}</dd>
+
+            <dt>Ответственное управление</dt>
+            <dd>${object.directorate}</dd>
+          </dl>
+        </section>
+
+        <section class="object-section">
+          <h3>02 · КЛАССИФИКАЦИЯ</h3>
+
+          <dl class="object-data">
+            <dt>Классификационный код</dt>
+            <dd>${object.classification}</dd>
+
+            <dt>Категория проявления</dt>
+            <dd>${object.category}</dd>
+
+            <dt>Оценка опасности</dt>
+            <dd>${object.threat}</dd>
+
+            <dt>Текущий статус</dt>
+            <dd>${object.status}</dd>
+          </dl>
+        </section>
+
+        <section class="object-section">
+          <h3>03 · ОПИСАНИЕ ОБЪЕКТА</h3>
+          <p>${object.description}</p>
+        </section>
+
+        <section class="object-section">
+          <h3>04 · ЗАФИКСИРОВАННЫЕ СВОЙСТВА</h3>
+          <p>${object.properties}</p>
+        </section>
+
+        <section class="object-section">
+          <h3>05 · УСЛОВИЯ СОДЕРЖАНИЯ</h3>
+
+          <dl class="object-data">
+            <dt>Текущее местоположение</dt>
+            <dd>${object.location}</dd>
+
+            <dt>Ответственное управление</dt>
+            <dd>${object.directorate}</dd>
+          </dl>
+
+          <p>${object.containment}</p>
+        </section>
+
+        <section class="object-section">
+          <h3>06 · ИССЛЕДОВАНИЯ</h3>
+          <p>${object.research}</p>
+        </section>
+
+        <section class="object-section">
+          <h3>07 · ИСТОРИЯ ИНЦИДЕНТОВ</h3>
+          <p>${object.incidents}</p>
+        </section>
+
+        <section class="object-section">
+          <h3>08 · СВЯЗАННЫЕ ДОКУМЕНТЫ</h3>
+          <div class="object-documents">
+            ${documents}
+          </div>
+        </section>
+
+        <footer class="object-file-footer">
+          <span>DEPARTMENT OF ANOMALOUS PHENOMENA</span>
+          <span>ВНУТРЕННИЙ ДОКУМЕНТ · 2003</span>
+          <span>${object.id}</span>
+        </footer>
+
+      </section>
+
+      <div class="object-actions">
+        <button id="printObject">ПЕЧАТЬ ДОСЬЕ</button>
+      </div>
+
+    </div>
+  `;
+}
+
+/* CONNECT OBJECT REGISTRY TO DATABASE ROUTING */
+
+const databaseDetailBeforeObjectsV06 = databaseDetail;
+
+databaseDetail = function(id) {
+  if (id === 'objects') {
+    return selectedObjectV06
+      ? objectDetailV06(selectedObjectV06)
+      : objectRegistryIndexV06();
+  }
+
+  return databaseDetailBeforeObjectsV06(id);
+};
+
+/* CONNECT OBJECT CONTROLS */
+
+const bindDatabaseControlsBeforeObjectsV06 = bindDatabaseControls;
+
+bindDatabaseControls = function() {
+  bindDatabaseControlsBeforeObjectsV06();
+
+  const grid = $('#objectGrid');
+  const search = $('#objectSearch');
+  const classFilter = $('#objectClassFilter');
+  const statusFilter = $('#objectStatusFilter');
+
+  if (grid) {
+    const filterObjects = () => {
+      const query = (search?.value || '').trim().toLowerCase();
+      const classification = classFilter?.value || '';
+      const status = statusFilter?.value || '';
+
+      let visible = 0;
+
+      grid.querySelectorAll('[data-object]').forEach(card => {
+        const object = objectRecordsV06.find(
+          item => item.id === card.dataset.object
+        );
+
+        const matchesQuery = card.dataset.search.includes(query);
+        const matchesClass = !classification ||
+          object.classification.startsWith(classification);
+        const matchesStatus = !status || object.status === status;
+
+        const match = matchesQuery && matchesClass && matchesStatus;
+
+        card.hidden = !match;
+
+        if (match) visible++;
+      });
+
+      const result = $('#objectResults');
+
+      if (result) {
+        result.textContent = `${visible} ЗАПИСЕЙ`;
+      }
+    };
+
+    [search, classFilter, statusFilter].forEach(element => {
+      if (element) {
+        element.addEventListener(
+          element === search ? 'input' : 'change',
+          filterObjects
+        );
+      }
+    });
+
+    grid.querySelectorAll('[data-object]').forEach(card => {
+      card.addEventListener('click', () => {
+        selectedObjectV06 = card.dataset.object;
+        render();
+      });
+    });
+  }
+
+  const back = $('#objectBack');
+
+  if (back) {
+    back.addEventListener('click', () => {
+      selectedObjectV06 = null;
+      render();
+    });
+  }
+
+  const print = $('#printObject');
+
+  if (print) {
+    print.addEventListener('click', () => window.print());
+  }
+};
+
+/* OBJECT REGISTRY VISUAL DESIGN */
+
+const objectRegistryStylesV06 = document.createElement('style');
+
+objectRegistryStylesV06.textContent = `
+
+  .object-registry,
+  .object-dossier {
+    animation: dbAppear .35s ease both;
+  }
+
+  .object-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px;
+    margin-bottom: 17px;
+    background: linear-gradient(110deg, #293238, #20272c 68%, #29291f);
+    border: 1px solid #536069;
+    border-radius: 4px;
+  }
+
+  .object-summary h2 {
+    margin: 10px 0;
+    font-size: 20px;
+    font-weight: 500;
+  }
+
+  .object-summary p {
+    max-width: 680px;
+    margin: 0;
+    color: #aeb8b9;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .object-count {
+    min-width: 115px;
+    padding-left: 22px;
+    text-align: center;
+    border-left: 1px solid #59636a;
+  }
+
+  .object-count strong {
+    display: block;
+    color: #c3a477;
+    font: 36px var(--mono);
+  }
+
+  .object-count span {
+    display: block;
+    color: #aeb8b9;
+    font: 8px var(--mono);
+  }
+
+  .object-toolbar {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr 1fr auto;
+    align-items: center;
+    gap: 9px;
+    padding: 13px;
+    margin-bottom: 15px;
+    background: #1c2328;
+    border: 1px solid #3e4a51;
+  }
+
+  .object-toolbar label {
+    color: #b59a70;
+    font: 8px var(--mono);
+  }
+
+  .object-toolbar input,
+  .object-toolbar select {
+    min-width: 0;
+    width: 100%;
+    padding: 10px;
+    color: var(--paper);
+    background: #151b1f;
+    border: 1px solid #48545b;
+    border-radius: 3px;
+    font: 9px var(--sans);
+  }
+
+  .object-results {
+    color: #b59a70;
+    font: 8px var(--mono);
+    white-space: nowrap;
+  }
+
+  .object-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .object-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 16px;
+    text-align: left;
+    color: var(--paper);
+    background: linear-gradient(145deg, #273138, #1c2429);
+    border: 1px solid #465159;
+    border-radius: 4px;
+    transition: .2s;
+  }
+
+  .object-card:hover {
+    transform: translateY(-3px);
+    border-color: #a88d61;
+    box-shadow: 0 12px 25px #0004;
+  }
+
+  .object-card[hidden] {
+    display: none;
+  }
+
+  .object-card-top,
+  .object-card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .object-card-top {
+    color: #b59a70;
+    font: 8px var(--mono);
+  }
+
+  .object-class {
+    padding: 5px 7px;
+    color: #d5c4a5;
+    background: #3a3930;
+    border: 1px solid #746448;
+    font: 10px var(--mono);
+  }
+
+  .object-card strong {
+    margin: 17px 0 4px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .object-designation {
+    color: #8f9b9e;
+    font: 8px var(--mono);
+    letter-spacing: 1px;
+  }
+
+  .object-category {
+    margin-top: 17px;
+    color: #b5bec0;
+    font-size: 10px;
+  }
+
+  .object-card-bottom {
+    padding-top: 12px;
+    margin-top: 17px;
+    border-top: 1px solid #3a454d;
+    color: #aeb8b9;
+    font: 8px var(--mono);
+  }
+
+  .object-status {
+    color: #b7aa8d;
+    text-align: right;
+  }
+
+  .object-registry-note {
+    margin-top: 17px;
+    padding: 14px 16px;
+    background: #20272c;
+    border-left: 2px solid #a88d61;
+  }
+
+  .object-registry-note strong {
+    color: #c3a477;
+    font: 8px var(--mono);
+  }
+
+  .object-registry-note p {
+    margin: 7px 0 0;
+    color: #aeb8b9;
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  .object-back {
+    margin-bottom: 14px;
+    padding: 10px 13px;
+    color: #c4b18f;
+    background: #20272c;
+    border: 1px solid #48545b;
+    border-radius: 3px;
+    font: 9px var(--mono);
+  }
+
+  .object-file {
+    padding: 24px;
+    color: #ded7ca;
+    background: linear-gradient(145deg, #273138, #1c2429);
+    border: 1px solid #536069;
+    border-radius: 4px;
+  }
+
+  .object-file-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #536069;
+  }
+
+  .object-file-header h2 {
+    margin: 12px 0 7px;
+    font-size: 25px;
+    font-weight: 500;
+  }
+
+  .object-stamp {
+    display: grid;
+    place-items: center;
+    width: 82px;
+    height: 82px;
+    flex-shrink: 0;
+    color: #c3a477;
+    border: 2px solid #8e7755;
+    border-radius: 50%;
+    font: 19px var(--mono);
+    transform: rotate(-8deg);
+  }
+
+  .object-stamp span {
+    font-size: 7px;
+    text-align: center;
+    letter-spacing: 1px;
+  }
+
+  .object-file-status {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    margin-bottom: 8px;
+    color: #c3a477;
+    border-bottom: 1px solid #3e4a51;
+    font: 9px var(--mono);
+  }
+
+  .object-file-status strong {
+    color: #b7c1aa;
+    font-weight: 400;
+  }
+
+  .object-section {
+    padding: 17px 0;
+    border-bottom: 1px solid #3e4a51;
+  }
+
+  .object-section h3 {
+    margin: 0 0 13px;
+    color: #c3a477;
+    font: 9px var(--mono);
+    letter-spacing: .8px;
+  }
+
+  .object-section p {
+    margin: 0;
+    color: #d0d0c9;
+    font-size: 11px;
+    line-height: 1.8;
+    white-space: pre-line;
+  }
+
+  .object-data {
+    display: grid;
+    grid-template-columns: minmax(170px, .7fr) minmax(0, 1.3fr);
+    margin: 0;
+  }
+
+  .object-data dt,
+  .object-data dd {
+    margin: 0;
+    padding: 9px 8px;
+    border-bottom: 1px solid #344047;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .object-data dt {
+    color: #9eaaad;
+  }
+
+  .object-data dd {
+    color: #e0d7c8;
+  }
+
+  .object-section .object-data + p {
+    margin-top: 13px;
+  }
+
+  .object-document {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-bottom: 1px solid #3e4a51;
+  }
+
+  .object-document span {
+    color: #b59a70;
+    font: 9px var(--mono);
+  }
+
+  .object-document strong {
+    font-size: 10px;
+    font-weight: 400;
+  }
+
+  .object-document small {
+    color: #879397;
+    font: 7px var(--mono);
+  }
+
+  .object-file-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 17px;
+    color: #879397;
+    font: 7px var(--mono);
+    letter-spacing: .5px;
+  }
+
+  .object-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 14px;
+  }
+
+  .object-actions button {
+    padding: 11px 18px;
+    color: #e0d3bb;
+    background: #343b37;
+    border: 1px solid #887653;
+    border-radius: 3px;
+    font: 9px var(--mono);
+  }
+
+  .object-actions button:hover {
+    background: #41483f;
+  }
+
+  @media (max-width: 900px) {
+    .object-toolbar {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .object-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .object-summary {
+      align-items: flex-start;
+      padding: 16px;
+    }
+
+    .object-count {
+      min-width: 75px;
+      padding-left: 10px;
+    }
+
+    .object-count strong {
+      font-size: 27px;
+    }
+
+    .object-toolbar {
+      grid-template-columns: 1fr;
+    }
+
+    .object-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .object-file {
+      padding: 15px;
+    }
+
+    .object-file-header h2 {
+      font-size: 19px;
+    }
+
+    .object-stamp {
+      width: 65px;
+      height: 65px;
+      font-size: 15px;
+    }
+
+    .object-data {
+      grid-template-columns: 1fr;
+    }
+
+    .object-data dt {
+      padding-bottom: 2px;
+      border-bottom: 0;
+    }
+
+    .object-data dd {
+      padding-top: 3px;
+    }
+
+    .object-document {
+      grid-template-columns: 22px 1fr;
+    }
+
+    .object-document small {
+      grid-column: 2;
+    }
+  }
+
+  @media print {
+    body * {
+      visibility: hidden !important;
+    }
+
+    .object-file,
+    .object-file * {
+      visibility: visible !important;
+    }
+
+    .object-file {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      padding: 12px;
+      color: #111 !important;
+      background: #fff !important;
+      border: 0;
+    }
+
+    .object-file h2,
+    .object-file h3,
+    .object-file p,
+    .object-file dt,
+    .object-file dd,
+    .object-file strong,
+    .object-file span,
+    .object-file small {
+      color: #111 !important;
+    }
+
+    .object-section {
+      break-inside: avoid;
+      border-color: #bbb;
+    }
+
+    .object-data dt,
+    .object-data dd,
+    .object-document {
+      border-color: #ccc;
+    }
+
+    .object-stamp {
+      color: #333 !important;
+      border-color: #555;
+    }
+  }
+
+`;
+
+document.head.appendChild(objectRegistryStylesV06);
+
+/* END BUILD 06.0 */
