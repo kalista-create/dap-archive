@@ -16,8 +16,81 @@
     rel="stylesheet"
   >
 
-  <!-- MAIN STYLES -->
   <link rel="stylesheet" href="core.css">
+
+  <!-- OFFICIAL DAP EMBLEM -->
+  <style>
+    .seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex: none;
+      width: 54px;
+      height: 54px;
+      font-size: 0;
+      text-shadow: none;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .seal:before,
+    .seal:after {
+      display: none;
+    }
+
+    .seal img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      filter:
+        drop-shadow(0 2px 4px #0009)
+        drop-shadow(0 0 7px #b59a7030);
+    }
+
+    .seal.large {
+      width: 116px;
+      height: 116px;
+      margin: 0 auto 20px;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      animation: sealBreath 6s ease-in-out infinite;
+    }
+
+    .seal.large img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter:
+        drop-shadow(0 3px 7px #0009)
+        drop-shadow(0 0 12px #b59a7040);
+    }
+
+    .brand .seal {
+      width: 48px;
+      height: 48px;
+      font-size: 0;
+    }
+
+    @media (max-width: 760px) {
+      .brand .seal {
+        width: 40px;
+        height: 40px;
+      }
+
+      .seal.large {
+        width: 104px;
+        height: 104px;
+      }
+    }
+  </style>
 </head>
 
 <body>
@@ -28,7 +101,9 @@
   <main id="loginScreen" class="login-screen">
     <section class="login-panel">
 
-      <div class="seal large">✧</div>
+      <div class="seal large">
+        <img src="dap-emblem.png" alt="DAP official emblem">
+      </div>
 
       <div class="eyebrow">
         CENTRAL ACCESS TERMINAL · 2003
@@ -84,7 +159,9 @@
 
       <a class="brand" href="#" id="home">
 
-        <span class="seal">✧</span>
+        <span class="seal">
+          <img src="dap-emblem.png" alt="DAP official emblem">
+        </span>
 
         <span>
           <b>DEPARTMENT OF ANOMALOUS PHENOMENA</b>
