@@ -5264,3 +5264,389 @@ render = function() {
 go('dashboard');
 
 /* END BUILD 08.0 */
+
+/* =========================================================
+   DAP BUILD 09.0 — INTERACTIVE FLOOR PLAN
+   Central Complex / Main Building / Level 01
+   RECORD YEAR: 2003
+========================================================= */
+
+/* Сохраняем исходные функции Build 08.0 */
+const centralComplexViewBeforeV09 = centralComplexViewV08;
+const bindFacilityControlsBeforeV09 = bindFacilityControlsV08;
+
+/* ---------------------------------------------------------
+   FLOOR 01 — SVG ARCHITECTURAL PLAN
+--------------------------------------------------------- */
+
+function centralFloorPlanV09() {
+  const rooms = [
+    {
+      id: 'CC-01-001',
+      x: 55, y: 90, w: 230, h: 230,
+      label: 'ГЛАВНЫЙ ВЕСТИБЮЛЬ',
+      number: '001'
+    },
+    {
+      id: 'CC-01-002',
+      x: 335, y: 90, w: 210, h: 230,
+      label: 'ПОСТ ПЕРВИЧНОГО КОНТРОЛЯ',
+      number: '002'
+    },
+    {
+      id: 'CC-01-003',
+      x: 595, y: 90, w: 250, h: 105,
+      label: 'ЗАЛ ОЖИДАНИЯ',
+      number: '003'
+    },
+    {
+      id: 'CC-01-004',
+      x: 595, y: 215, w: 250, h: 105,
+      label: 'ПРИЁМНАЯ АДМИНИСТРАТИВНОГО ОТДЕЛА',
+      number: '004'
+    }
+  ];
+
+  return `
+    <div class="plan-v09">
+      <div class="plan-v09-top">
+        <div>
+          <span>CC / MAIN BUILDING / LEVEL 01</span>
+          <b>АРХИТЕКТУРНАЯ СХЕМА · ЭТАЖ 01</b>
+        </div>
+        <span>СХЕМА ПОМЕЩЕНИЙ</span>
+      </div>
+
+      <div class="plan-v09-viewport">
+        <svg
+          class="plan-v09-svg"
+          viewBox="0 0 900 410"
+          role="group"
+          aria-label="План первого этажа главного здания"
+        >
+          <defs>
+            <pattern
+              id="planGridV09"
+              width="20"
+              height="20"
+              patternUnits="userSpaceOnUse"
+            >
+              <path
+                d="M 20 0 L 0 0 0 20"
+                fill="none"
+                stroke="#566168"
+                stroke-width=".55"
+                opacity=".35"
+              />
+            </pattern>
+          </defs>
+
+          <rect
+            x="0" y="0" width="900" height="410"
+            fill="url(#planGridV09)"
+          />
+
+          <!-- Внешний контур здания -->
+          <rect
+            x="25" y="45" width="850" height="315"
+            class="plan-v09-outline"
+          />
+
+          <!-- Основной коридор -->
+          <rect
+            x="55" y="335" width="790" height="25"
+            class="plan-v09-corridor"
+          />
+          <text x="450" y="352" class="plan-v09-small" text-anchor="middle">
+            ОСНОВНОЙ КОРИДОР
+          </text>
+
+          <!-- Лестнично-лифтовой узел -->
+          <rect
+            x="55" y="15" width="155" height="20"
+            class="plan-v09-utility"
+          />
+          <text x="132" y="29" class="plan-v09-small" text-anchor="middle">
+            ВХОДНАЯ ГРУППА
+          </text>
+
+          <rect
+            x="730" y="15" width="115" height="20"
+            class="plan-v09-utility"
+          />
+          <text x="787" y="29" class="plan-v09-small" text-anchor="middle">
+            СЛУЖЕБНЫЙ УЗЕЛ
+          </text>
+
+          <g class="plan-v09-utility">
+            <rect x="235" y="90" width="75" height="230"/>
+            <rect x="565" y="90" width="15" height="230"/>
+          </g>
+
+          <text x="272" y="205" class="plan-v09-small" text-anchor="middle"
+            transform="rotate(-90 272 205)">
+            ПРОХОД
+          </text>
+
+          <text x="572" y="205" class="plan-v09-small" text-anchor="middle"
+            transform="rotate(-90 572 205)">
+            ПРОХОД
+          </text>
+
+          <!-- Помещения -->
+          ${rooms.map(room => `
+            <g
+              class="plan-v09-room"
+              data-plan-room="${room.id}"
+              tabindex="0"
+              role="button"
+              aria-label="${room.label}, ${room.id}"
+            >
+              <rect
+                x="${room.x}" y="${room.y}"
+                width="${room.w}" height="${room.h}"
+                rx="2"
+                class="plan-v09-room-shape"
+              />
+              <text
+                x="${room.x + 12}"
+                y="${room.y + 23}"
+                class="plan-v09-room-number"
+              >${room.number}</text>
+              <text
+                x="${room.x + room.w/2}"
+                y="${room.y + room.h/2}"
+                class="plan-v09-room-label"
+                text-anchor="middle"
+              >${room.label}</text>
+              <text
+                x="${room.x + room.w/2}"
+                y="${room.y + room.h/2 + 19}"
+                class="plan-v09-room-id"
+                text-anchor="middle"
+              >${room.id}</text>
+            </g>
+          `).join('')}
+
+          <!-- Условные обозначения -->
+          <text x="35" y="392" class="plan-v09-small">
+            DAP · CC · LEVEL 01
+          </text>
+          <text x="865" y="392" class="plan-v09-small" text-anchor="end">
+            СХЕМА НЕ В МАСШТАБЕ
+          </text>
+        </svg>
+      </div>
+
+      <div class="plan-v09-legend">
+        <span><i class="plan-v09-dot available"></i> Помещение зарегистрировано</span>
+        <span><i class="plan-v09-dot selected"></i> Выбранное помещение</span>
+        <span>НАЖМИТЕ НА ПОМЕЩЕНИЕ ДЛЯ ОТКРЫТИЯ КАРТОЧКИ</span>
+      </div>
+    </div>
+  `;
+}
+
+/* ---------------------------------------------------------
+   ADD PLAN TO THE EXISTING FLOOR VIEW
+--------------------------------------------------------- */
+
+function centralComplexViewV08() {
+  let html = centralComplexViewBeforeV09();
+
+  if (selectedFacilityFloorV08 === 1) {
+    html = html.replace(
+      '<div class="facility-room-grid">',
+      `${centralFloorPlanV09()}
+       <div class="facility-room-grid">`
+    );
+  }
+
+  return html;
+}
+
+/* ---------------------------------------------------------
+   PLAN INTERACTION
+--------------------------------------------------------- */
+
+function bindFacilityControlsV08() {
+  bindFacilityControlsBeforeV09();
+
+  document.querySelectorAll('[data-plan-room]').forEach(room => {
+    const openRoom = () => {
+      selectedFacilityRoomV08 = room.dataset.planRoom;
+      selectedFacilitySubjectV08 = null;
+      render();
+    };
+
+    room.addEventListener('click', openRoom);
+
+    room.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openRoom();
+      }
+    });
+  });
+}
+
+/* ---------------------------------------------------------
+   PLAN STYLES
+--------------------------------------------------------- */
+
+const floorPlanStylesV09 = document.createElement('style');
+
+floorPlanStylesV09.textContent = `
+.plan-v09 {
+  margin: 14px 0 18px;
+  padding: 13px;
+  border: 1px solid #48545a;
+  background: #192125;
+  min-width: 0;
+}
+
+.plan-v09-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #414c52;
+}
+
+.plan-v09-top div {
+  display: grid;
+  gap: 5px;
+}
+
+.plan-v09-top span {
+  color: #bda176;
+  font: 8px var(--mono);
+  letter-spacing: 1px;
+}
+
+.plan-v09-top b {
+  color: #d7d9d3;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.plan-v09-viewport {
+  overflow: auto;
+  margin-top: 12px;
+  border: 1px solid #414c52;
+  background: #1c2529;
+}
+
+.plan-v09-svg {
+  display: block;
+  width: 100%;
+  min-width: 620px;
+  height: auto;
+}
+
+.plan-v09-outline {
+  fill: #202a2e;
+  stroke: #9a9d91;
+  stroke-width: 2;
+}
+
+.plan-v09-corridor {
+  fill: #303b40;
+  stroke: #69747a;
+  stroke-width: 1;
+}
+
+.plan-v09-utility rect,
+.plan-v09-utility {
+  fill: #394348;
+  stroke: #727d80;
+  stroke-width: 1;
+}
+
+.plan-v09-small {
+  fill: #a4aaa5;
+  font: 8px var(--mono);
+  letter-spacing: .7px;
+}
+
+.plan-v09-room {
+  cursor: pointer;
+  outline: none;
+}
+
+.plan-v09-room-shape {
+  fill: #303d42;
+  stroke: #89938e;
+  stroke-width: 1.5;
+  transition: fill .18s, stroke .18s;
+}
+
+.plan-v09-room:hover .plan-v09-room-shape,
+.plan-v09-room:focus .plan-v09-room-shape {
+  fill: #4a5148;
+  stroke: #d0b080;
+  stroke-width: 2.5;
+}
+
+.plan-v09-room-number {
+  fill: #c3a477;
+  font: 12px var(--mono);
+}
+
+.plan-v09-room-label {
+  fill: #e0e0d9;
+  font: 10px var(--sans);
+  font-weight: 600;
+}
+
+.plan-v09-room-id {
+  fill: #aab3ae;
+  font: 8px var(--mono);
+}
+
+.plan-v09-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+  padding-top: 12px;
+  color: #9da7a5;
+  font: 8px var(--mono);
+}
+
+.plan-v09-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 5px;
+  background: #89938e;
+}
+
+.plan-v09-dot.selected {
+  background: #c3a477;
+}
+
+.plan-v09-dot.available {
+  background: #89938e;
+}
+
+@media(max-width:600px) {
+  .plan-v09 {
+    padding: 8px;
+  }
+
+  .plan-v09-top {
+    flex-direction: column;
+  }
+
+  .plan-v09-legend {
+    display: grid;
+    gap: 8px;
+  }
+}
+`;
+
+document.head.appendChild(floorPlanStylesV09);
+
+/* END BUILD 09.0 */
