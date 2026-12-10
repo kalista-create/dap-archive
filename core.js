@@ -1086,3 +1086,614 @@ setInterval(tick, 1000);
 if (sessionStorage.getItem('dapPreview') === '1') {
   enter();
 }
+
+/* =========================================================
+   DAP BUILD 04.0 — PERSONNEL REGISTRY
+   Append this block to the end of core.js
+========================================================= */
+
+let selectedPersonnel = null;
+
+const personnel = [
+  ['DAP-001','Oliver Grant',48,'CA','Руководитель центрального управления','V','portraits/DAP-001-oliver-grant.jpg'],
+  ['DAP-002','Sophie Weber',43,'CA','Заместитель руководителя центрального управления','V','portraits/DAP-002-sophie-weber.jpg'],
+  ['DAP-003','Nathaniel Brooks',41,'OP','Директор оперативной деятельности','IV','portraits/DAP-003-nathaniel-brooks.jpg'],
+  ['DAP-004','Dr. Evelyn Shaw',46,'RS','Директор научных исследований','IV','portraits/DAP-004-evelyn-shaw.jpg'],
+  ['DAP-005','Marcus Reed',45,'SEC','Директор управления безопасности','IV','portraits/DAP-005-marcus-reed.jpg'],
+  ['DAP-006','Thomas Adler',52,'CD','Директор управления содержания','IV','portraits/DAP-006-thomas-adler.jpg'],
+  ['DAP-007','Claire Whitaker',39,'IC','Директор внутреннего контроля','IV','portraits/DAP-007-claire-whitaker.jpg'],
+  ['DAP-008','Gabriel Costa',44,'MD','Директор медицинского обеспечения','IV','portraits/DAP-008-gabriel-costa.jpg'],
+  ['DAP-009','Ethan Cole',32,'OP','Оперативный сотрудник','III','portraits/DAP-009-ethan-cole.jpg'],
+  ['DAP-010','Maya Bennett',29,'RS','Научный аналитик','III','portraits/DAP-010-maya-bennett.jpg'],
+  ['DAP-011','Adrian Keller',37,'SEC','Руководитель службы безопасности','III','portraits/DAP-011-adrian-keller.jpg'],
+  ['DAP-012','Isabelle Laurent',31,'MD','Медицинский сотрудник','III','portraits/DAP-012-isabelle-laurent.jpg'],
+  ['DAP-013','Noah Fischer',40,'CD','Специалист по содержанию объектов','III','portraits/DAP-013-noah-fischer.jpg'],
+  ['DAP-014','Elena Moreau',36,'AD','Кадровый координатор','III','portraits/DAP-014-elena-moreau.jpg'],
+  ['DAP-015','Lucas Bennett',28,'RAD','Архивариус','III','portraits/DAP-015-lucas-bennett.jpg'],
+  ['DAP-016','Amelia Hayes',27,'IC','Специалист по внутреннему контролю','III','portraits/DAP-016-amelia-hayes.jpg']
+];
+
+/* PERSONNEL DIRECTORY */
+
+function personnelIndex() {
+  const departments = [...new Set(personnel.map(p => p[3]))];
+
+  return `
+    <div class="personnel-view">
+
+      <button class="db-back" id="dbBack">
+        ← BACK TO REGISTRY INDEX
+        <span class="ru">Вернуться к индексу реестров</span>
+      </button>
+
+      <div class="db-summary">
+        <div>
+          <span class="eyebrow-left">CENTRAL PERSONNEL REGISTRY · 2003</span>
+          <h2>
+            Personnel Directory
+            <span class="ru">Кадровый каталог</span>
+          </h2>
+          <p>
+            Approved central staff directory.
+            Select a record to open the personnel file.
+            <span class="ru">
+              Утверждённый список центрального персонала.
+              Выберите сотрудника, чтобы открыть личное дело.
+            </span>
+          </p>
+        </div>
+
+        <div class="db-count">
+          <strong>16</strong>
+          <span>PERSONNEL</span>
+          <small>СОТРУДНИКОВ</small>
+        </div>
+      </div>
+
+      <div class="personnel-filters">
+
+        <input
+          id="personnelSearch"
+          type="search"
+          placeholder="Search by name or personnel ID..."
+        >
+
+        <select id="personnelDir">
+          <option value="">All directorates / Все управления</option>
+          ${departments.map(d => `
+            <option value="${d}">${d}</option>
+          `).join('')}
+        </select>
+
+        <select id="personnelClearance">
+          <option value="">All clearance levels / Все уровни допуска</option>
+          <option value="V">V</option>
+          <option value="IV">IV</option>
+          <option value="III">III</option>
+        </select>
+
+        <span id="personnelResults">16 RECORDS</span>
+
+      </div>
+
+      <div class="personnel-grid" id="personnelGrid">
+
+        ${personnel.map(p => `
+          <button
+            class="person-card"
+            data-person="${p[0]}"
+            data-search="${(p[0] + ' ' + p[1] + ' ' + p[3] + ' ' + p[4]).toLowerCase()}"
+            data-dir="${p[3]}"
+            data-clearance="${p[5]}"
+          >
+
+            <img
+              src="${p[6]}"
+              alt="Portrait of ${p[1]}"
+              loading="lazy"
+            >
+
+            <span class="person-card-info">
+
+              <span class="person-id">${p[0]} · ${p[3]}</span>
+
+              <strong>${p[1]}</strong>
+
+              <span class="person-role">${p[4]}</span>
+
+              <span class="person-meta">
+                AGE ${p[2]} · CLEARANCE ${p[5]}
+              </span>
+
+            </span>
+          </button>
+        `).join('')}
+
+      </div>
+    </div>
+  `;
+}
+
+/* INDIVIDUAL PERSONNEL FILE */
+
+function personnelDetail(id) {
+  const p = personnel.find(x => x[0] === id);
+
+  if (!p) {
+    selectedPersonnel = null;
+    return personnelIndex();
+  }
+
+  return `
+    <div class="personnel-view">
+
+      <button class="db-back" id="personnelBack">
+        ← BACK TO PERSONNEL DIRECTORY
+        <span class="ru">Вернуться к кадровому каталогу</span>
+      </button>
+
+      <div class="person-file">
+
+        <div class="person-file-photo">
+          <img src="${p[6]}" alt="Portrait of ${p[1]}">
+        </div>
+
+        <div class="person-file-main">
+
+          <span class="eyebrow-left">
+            PERSONNEL FILE · ${p[0]} · 2003
+          </span>
+
+          <h2>
+            ${p[1]}
+            <span class="ru">Личное дело сотрудника</span>
+          </h2>
+
+          <div class="person-file-status">
+            CENTRAL STAFF · RECORD REGISTERED
+          </div>
+
+          <dl class="person-data">
+
+            <dt>Personnel ID
+              <span class="ru">Идентификатор</span>
+            </dt>
+            <dd>${p[0]}</dd>
+
+            <dt>Age
+              <span class="ru">Возраст</span>
+            </dt>
+            <dd>${p[2]}</dd>
+
+            <dt>Directorate
+              <span class="ru">Управление</span>
+            </dt>
+            <dd>${p[3]}</dd>
+
+            <dt>Position
+              <span class="ru">Должность</span>
+            </dt>
+            <dd>${p[4]}</dd>
+
+            <dt>Clearance level
+              <span class="ru">Уровень допуска</span>
+            </dt>
+            <dd>${p[5]}</dd>
+
+            <dt>Service status
+              <span class="ru">Служебный статус</span>
+            </dt>
+            <dd>NOT LOADED</dd>
+
+            <dt>Family links
+              <span class="ru">Родственные связи</span>
+            </dt>
+            <dd>NOT LOADED</dd>
+
+            <dt>Service history
+              <span class="ru">История службы</span>
+            </dt>
+            <dd>NOT LOADED</dd>
+
+          </dl>
+
+          <div class="person-file-actions">
+            <button class="db-back" id="printPersonnel">
+              PRINT PERSONNEL FILE · ПЕЧАТЬ ДОСЬЕ
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* CONNECT PERSONNEL TO DATABASE */
+
+const originalDatabaseDetail = databaseDetail;
+
+databaseDetail = function(id) {
+  if (id === 'personnel') {
+    return selectedPersonnel
+      ? personnelDetail(selectedPersonnel)
+      : personnelIndex();
+  }
+
+  return originalDatabaseDetail(id);
+};
+
+/* DATABASE AND PERSONNEL CONTROLS */
+
+bindDatabaseControls = function() {
+
+  const search = $('#dbSearch');
+  const grid = $('#dbGrid');
+
+  if (search && grid) {
+    search.addEventListener('input', () => {
+
+      const query = search.value.trim().toLowerCase();
+      let visible = 0;
+
+      grid.querySelectorAll('[data-db]').forEach(card => {
+
+        const db = databases.find(
+          item => item.id === card.dataset.db
+        );
+
+        const content = [
+          db.name,
+          db.ru,
+          db.code,
+          db.description,
+          db.translation
+        ].join(' ').toLowerCase();
+
+        const match = content.includes(query);
+
+        card.hidden = !match;
+
+        if (match) visible++;
+      });
+
+      $('#dbResults').textContent =
+        `${visible} REGISTRIES FOUND`;
+    });
+
+    grid.querySelectorAll('[data-db]').forEach(card => {
+      card.addEventListener('click', () => {
+        selectedDatabase = card.dataset.db;
+        selectedPersonnel = null;
+        render();
+      });
+    });
+  }
+
+  const back = $('#dbBack');
+
+  if (back) {
+    back.addEventListener('click', () => {
+      selectedDatabase = null;
+      selectedPersonnel = null;
+      render();
+    });
+  }
+
+  const personnelBack = $('#personnelBack');
+
+  if (personnelBack) {
+    personnelBack.addEventListener('click', () => {
+      selectedPersonnel = null;
+      render();
+    });
+  }
+
+  const ps = $('#personnelSearch');
+  const pd = $('#personnelDir');
+  const pc = $('#personnelClearance');
+  const pg = $('#personnelGrid');
+
+  const filterPersonnel = () => {
+
+    if (!pg) return;
+
+    const query = (ps?.value || '').trim().toLowerCase();
+    const department = pd?.value || '';
+    const clearance = pc?.value || '';
+
+    let visible = 0;
+
+    pg.querySelectorAll('[data-person]').forEach(card => {
+
+      const match =
+        card.dataset.search.includes(query) &&
+        (!department || card.dataset.dir === department) &&
+        (!clearance || card.dataset.clearance === clearance);
+
+      card.hidden = !match;
+
+      if (match) visible++;
+    });
+
+    const result = $('#personnelResults');
+
+    if (result) {
+      result.textContent = `${visible} RECORDS`;
+    }
+  };
+
+  [ps, pd, pc].forEach(element => {
+    if (element) {
+      element.addEventListener(
+        element === ps ? 'input' : 'change',
+        filterPersonnel
+      );
+    }
+  });
+
+  if (pg) {
+    pg.querySelectorAll('[data-person]').forEach(card => {
+      card.addEventListener('click', () => {
+        selectedPersonnel = card.dataset.person;
+        render();
+      });
+    });
+  }
+
+  const print = $('#printPersonnel');
+
+  if (print) {
+    print.addEventListener('click', () => window.print());
+  }
+};
+
+/* PERSONNEL VISUAL DESIGN */
+
+const personnelStyles = document.createElement('style');
+
+personnelStyles.textContent = `
+
+  .personnel-view {
+    animation: dbAppear .35s ease both;
+  }
+
+  .personnel-filters {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr auto;
+    gap: 10px;
+    margin: 16px 0;
+    padding: 13px;
+    background: #1c2328;
+    border: 1px solid #3e4a51;
+  }
+
+  .personnel-filters input,
+  .personnel-filters select {
+    min-width: 0;
+    width: 100%;
+    padding: 11px;
+    color: var(--paper);
+    background: #151b1f;
+    border: 1px solid #48545b;
+    border-radius: 3px;
+    font: 10px var(--sans);
+  }
+
+  .personnel-filters span {
+    align-self: center;
+    color: #b59a70;
+    font: 8px var(--mono);
+    white-space: nowrap;
+  }
+
+  .personnel-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .person-card {
+    overflow: hidden;
+    padding: 0;
+    text-align: left;
+    color: var(--paper);
+    background: linear-gradient(145deg, #273138, #1c2429);
+    border: 1px solid #465159;
+    border-radius: 4px;
+    transition: .2s;
+  }
+
+  .person-card:hover {
+    transform: translateY(-3px);
+    border-color: #a88d61;
+    box-shadow: 0 12px 25px #0004;
+  }
+
+  .person-card[hidden] {
+    display: none;
+  }
+
+  .person-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 4.5;
+    object-fit: cover;
+    object-position: top center;
+    background: #171d21;
+    border-bottom: 1px solid #465159;
+  }
+
+  .person-card-info {
+    display: block;
+    padding: 12px;
+  }
+
+  .person-id {
+    display: block;
+    color: #b59a70;
+    font: 8px var(--mono);
+    letter-spacing: .7px;
+  }
+
+  .person-card strong {
+    display: block;
+    margin: 8px 0 5px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .person-role {
+    display: block;
+    min-height: 32px;
+    color: #aeb8b9;
+    font-size: 9px;
+    line-height: 1.5;
+  }
+
+  .person-meta {
+    display: block;
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px solid #3a454d;
+    color: #9aa5a7;
+    font: 8px var(--mono);
+  }
+
+  .person-file {
+    display: grid;
+    grid-template-columns: minmax(230px, .75fr) minmax(0, 1.5fr);
+    gap: 22px;
+    padding: 22px;
+    background: linear-gradient(130deg, #273138, #1c2429);
+    border: 1px solid #536069;
+  }
+
+  .person-file-photo img {
+    display: block;
+    width: 100%;
+    max-height: 520px;
+    object-fit: cover;
+    object-position: top center;
+    border: 1px solid #59636a;
+  }
+
+  .person-file-main h2 {
+    margin: 10px 0;
+    font-size: 24px;
+    font-weight: 500;
+  }
+
+  .person-file-status {
+    display: inline-block;
+    padding: 7px 9px;
+    border: 1px solid #59634f;
+    color: #a9b79f;
+    background: #252e2a;
+    font: 8px var(--mono);
+  }
+
+  .person-data {
+    display: grid;
+    grid-template-columns: minmax(130px, .8fr) minmax(0, 1.2fr);
+    margin: 18px 0 0;
+  }
+
+  .person-data dt,
+  .person-data dd {
+    margin: 0;
+    padding: 10px 8px;
+    border-bottom: 1px solid #3a454d;
+    font-size: 10px;
+  }
+
+  .person-data dt {
+    color: #aeb8b9;
+  }
+
+  .person-data dt .ru {
+    display: block;
+  }
+
+  .person-data dd {
+    color: #e0d7c8;
+  }
+
+  .person-file-actions {
+    margin-top: 16px;
+  }
+
+  @media print {
+    body * {
+      visibility: hidden !important;
+    }
+
+    .person-file,
+    .person-file * {
+      visibility: visible !important;
+    }
+
+    .person-file {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      color: #111;
+      background: #fff;
+      border: 0;
+    }
+
+    .person-file-main h2,
+    .person-data dd,
+    .person-data dt {
+      color: #111;
+    }
+
+    .person-file-actions {
+      display: none;
+    }
+
+    .person-file-photo img {
+      max-height: 240px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .personnel-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 760px) {
+    .personnel-filters {
+      grid-template-columns: 1fr;
+    }
+
+    .personnel-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .person-file {
+      grid-template-columns: 1fr;
+      padding: 14px;
+    }
+
+    .person-file-photo img {
+      max-height: 360px;
+      width: min(100%, 320px);
+      margin: auto;
+    }
+
+    .person-data {
+      grid-template-columns: 1fr;
+    }
+
+    .person-data dd {
+      padding-top: 0;
+    }
+  }
+
+`;
+
+document.head.appendChild(personnelStyles);
+
+/* END BUILD 04.0 */
