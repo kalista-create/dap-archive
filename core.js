@@ -1697,3 +1697,640 @@ personnelStyles.textContent = `
 document.head.appendChild(personnelStyles);
 
 /* END BUILD 04.0 */
+
+/* =========================================================
+   BUILD 05.0 — EXPANDED PERSONNEL FILES
+   ========================================================= */
+
+const personnelProfiles = {
+  'DAP-001': {
+    fullName: 'Oliver James Grant',
+    birth: '17 March 1955',
+    birthplace: 'Manchester, United Kingdom',
+    citizenship: 'British',
+    languages: 'English, French, German',
+    education: [
+      '1973–1977 · University of Manchester',
+      'Degree: Public Administration and International Relations'
+    ],
+    recruitment: '12 September 1981',
+    appointment: '1997',
+    background: `Before joining DAP, Grant worked in the administrative
+      sector of a British governmental institution. His previous
+      professional record was reviewed during recruitment.`,
+    career: [
+      ['1981', 'Administrative Records Officer'],
+      ['1985', 'Central Documentation Coordinator'],
+      ['1989', 'Regional Administration Supervisor'],
+      ['1993', 'Deputy Director of Central Administration'],
+      ['1997', 'Director of Central Administration']
+    ],
+    personality: `Reserved, methodical and highly disciplined.
+      Prefers written instructions to verbal agreements.
+      Rarely displays emotion in professional settings.
+      Expects strict adherence to established procedures.`,
+    evaluation: `Considered one of the most reliable administrative
+      officers within the central apparatus. Demonstrates strong
+      organizational discipline and a pronounced preference for
+      maintaining direct oversight of critical processes.
+
+      Delegates authority reluctantly. No significant breaches
+      of professional discipline have been recorded.`,
+    medical: 'NOT LOADED',
+    family: 'NOT LOADED',
+    notes: 'INTERNAL EVALUATION · ACCESS LEVEL IV',
+    attachments: []
+  }
+};
+
+const originalPersonnelDetailV05 = personnelDetail;
+
+personnelDetail = function(id) {
+  const p = personnel.find(x => x[0] === id);
+
+  if (!p) return originalPersonnelDetailV05(id);
+
+  const profile = personnelProfiles[id] || {};
+  const missing = 'NOT LOADED';
+
+  const field = (value) => value || missing;
+
+  const list = (items) => {
+    if (!items || !items.length) {
+      return `<div class="pf-empty">NOT LOADED</div>`;
+    }
+
+    return `<ul class="pf-list">
+      ${items.map(item => `<li>${item}</li>`).join('')}
+    </ul>`;
+  };
+
+  const career = (items) => {
+    if (!items || !items.length) {
+      return `<div class="pf-empty">NOT LOADED</div>`;
+    }
+
+    return `<div class="pf-career">
+      ${items.map(item => `
+        <div class="pf-career-row">
+          <strong>${item[0]}</strong>
+          <span>${item[1]}</span>
+        </div>
+      `).join('')}
+    </div>`;
+  };
+
+  const section = (id, title, ru, content, classification = '') => `
+    <section class="pf-section" id="pf-${id}">
+      <div class="pf-section-heading">
+        <div>
+          <span>${title}</span>
+          <small>${ru}</small>
+        </div>
+        ${classification
+          ? `<em>${classification}</em>`
+          : ''}
+      </div>
+      <div class="pf-section-content">${content}</div>
+    </section>
+  `;
+
+  return `
+    <div class="personnel-view pf-view">
+
+      <button class="db-back" id="personnelBack">
+        ← BACK TO PERSONNEL DIRECTORY
+        <span class="ru">Вернуться к кадровому каталогу</span>
+      </button>
+
+      <div class="pf-document">
+
+        <header class="pf-header">
+          <div>
+            <span class="eyebrow-left">
+              DEPARTMENT OF ANOMALOUS PHENOMENA
+            </span>
+            <h2>Personnel File</h2>
+            <span class="ru">Личное дело сотрудника</span>
+          </div>
+
+          <div class="pf-header-code">
+            <strong>${p[0]}</strong>
+            <span>REVISION · 2003</span>
+            <span>DOCUMENT TYPE · HR-01</span>
+          </div>
+        </header>
+
+        <div class="pf-classification">
+          <span>INTERNAL DOCUMENT</span>
+          <span>PERSONNEL RECORD</span>
+          <span>LEVEL ${p[5]}</span>
+        </div>
+
+        <div class="pf-identity">
+          <div class="pf-portrait">
+            <img src="${p[6]}" alt="${p[1]}">
+            <span>IDENTIFICATION PHOTOGRAPH</span>
+          </div>
+
+          <div class="pf-identity-info">
+            <span class="eyebrow-left">REGISTERED PERSONNEL</span>
+            <h1>${p[1]}</h1>
+            <h3>${p[4]}</h3>
+
+            <div class="pf-status">
+              <span class="pf-status-dot"></span>
+              ACTIVE SERVICE
+            </div>
+
+            <dl class="pf-quick-data">
+              <div>
+                <dt>PERSONNEL ID</dt>
+                <dd>${p[0]}</dd>
+              </div>
+              <div>
+                <dt>AGE</dt>
+                <dd>${p[2]}</dd>
+              </div>
+              <div>
+                <dt>DIRECTORATE</dt>
+                <dd>${p[3]}</dd>
+              </div>
+              <div>
+                <dt>CLEARANCE</dt>
+                <dd>${p[5]}</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <nav class="pf-navigation">
+          <a href="#pf-overview">OVERVIEW</a>
+          <a href="#pf-background">BACKGROUND</a>
+          <a href="#pf-career">SERVICE HISTORY</a>
+          <a href="#pf-assessment">ASSESSMENT</a>
+          <a href="#pf-medical">MEDICAL</a>
+          <a href="#pf-notes">INTERNAL NOTES</a>
+        </nav>
+
+        ${section(
+          'overview',
+          '01 · GENERAL INFORMATION',
+          'Общие сведения',
+          `
+            <dl class="pf-data">
+              <dt>Full legal name</dt>
+              <dd>${field(profile.fullName)}</dd>
+
+              <dt>Date of birth</dt>
+              <dd>${field(profile.birth)}</dd>
+
+              <dt>Place of birth</dt>
+              <dd>${field(profile.birthplace)}</dd>
+
+              <dt>Citizenship</dt>
+              <dd>${field(profile.citizenship)}</dd>
+
+              <dt>Languages</dt>
+              <dd>${field(profile.languages)}</dd>
+
+              <dt>Recruitment date</dt>
+              <dd>${field(profile.recruitment)}</dd>
+
+              <dt>Current appointment</dt>
+              <dd>${field(profile.appointment)}</dd>
+
+              <dt>Service status</dt>
+              <dd>ACTIVE</dd>
+            </dl>
+          `
+        )}
+
+        ${section(
+          'background',
+          '02 · EDUCATION & BACKGROUND',
+          'Образование и биография',
+          `
+            <h4>EDUCATION</h4>
+            ${list(profile.education)}
+            <h4>PROFESSIONAL BACKGROUND</h4>
+            <p>${field(profile.background)}</p>
+          `
+        )}
+
+        ${section(
+          'career',
+          '03 · SERVICE HISTORY',
+          'История службы',
+          career(profile.career)
+        )}
+
+        ${section(
+          'assessment',
+          '04 · PSYCHOLOGICAL ASSESSMENT',
+          'Психологическая характеристика',
+          `<p>${field(profile.personality)}</p>
+           <h4>INTERNAL PERFORMANCE EVALUATION</h4>
+           <p>${field(profile.evaluation)}</p>`,
+          'ACCESS LEVEL IV'
+        )}
+
+        ${section(
+          'medical',
+          '05 · MEDICAL RECORDS',
+          'Медицинские сведения',
+          `<p>${field(profile.medical)}</p>`,
+          'RESTRICTED'
+        )}
+
+        ${section(
+          'family',
+          '06 · FAMILY & PERSONAL LINKS',
+          'Семейные и личные связи',
+          `<p>${field(profile.family)}</p>`,
+          'RESTRICTED'
+        )}
+
+        ${section(
+          'notes',
+          '07 · INTERNAL NOTES',
+          'Внутренние примечания',
+          `<p>${field(profile.notes)}</p>`,
+          'CONFIDENTIAL'
+        )}
+
+        ${section(
+          'attachments',
+          '08 · ATTACHMENTS',
+          'Приложения к личному делу',
+          list(profile.attachments)
+        )}
+
+        <footer class="pf-footer">
+          <span>DAP · CENTRAL PERSONNEL ARCHIVE</span>
+          <span>RECORD ${p[0]}</span>
+          <span>2003 · END OF DOCUMENT</span>
+        </footer>
+
+        <div class="pf-actions">
+          <button class="db-back" id="printPersonnel">
+            PRINT PERSONNEL FILE · ПЕЧАТЬ ДОСЬЕ
+          </button>
+        </div>
+
+      </div>
+    </div>
+  `;
+};
+
+/* BUILD 05.0 — VISUAL DESIGN */
+
+const personnelFileStyles = document.createElement('style');
+
+personnelFileStyles.textContent = `
+  .pf-document {
+    max-width: 1100px;
+    margin: 18px auto;
+    padding: 24px;
+    color: var(--paper);
+    background: linear-gradient(145deg, #20292e, #171e22);
+    border: 1px solid #526068;
+    box-shadow: 0 18px 50px #0004;
+  }
+
+  .pf-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #53616a;
+  }
+
+  .pf-header h2 {
+    margin: 9px 0 2px;
+    font-size: 28px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .pf-header-code {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: right;
+    color: #aeb8b9;
+    font: 9px var(--mono);
+  }
+
+  .pf-header-code strong {
+    color: #c3a477;
+    font-size: 18px;
+  }
+
+  .pf-classification {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 14px 0;
+    padding: 9px 11px;
+    color: #c2a77b;
+    background: #2b2925;
+    border: 1px solid #66563d;
+    font: 9px var(--mono);
+  }
+
+  .pf-identity {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 24px;
+    padding: 18px 0 24px;
+  }
+
+  .pf-portrait {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #9da9ae;
+    font: 8px var(--mono);
+  }
+
+  .pf-portrait img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    object-position: center 25%;
+    border: 1px solid #68747a;
+    filter: saturate(.75);
+  }
+
+  .pf-identity-info h1 {
+    margin: 9px 0;
+    color: #e4dccd;
+    font-size: clamp(25px, 4vw, 38px);
+    letter-spacing: 1px;
+  }
+
+  .pf-identity-info h3 {
+    margin: 0;
+    color: #b7a17e;
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  .pf-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 18px 0;
+    color: #a9b79f;
+    font: 9px var(--mono);
+  }
+
+  .pf-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #8fa47d;
+    box-shadow: 0 0 8px #8fa47d66;
+  }
+
+  .pf-quick-data {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+  }
+
+  .pf-quick-data dt,
+  .pf-data dt {
+    color: #99a7ad;
+    font: 8px var(--mono);
+    text-transform: uppercase;
+  }
+
+  .pf-quick-data dd,
+  .pf-data dd {
+    margin: 5px 0 0;
+    color: #e0d7c8;
+    font-size: 12px;
+  }
+
+  .pf-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 0;
+    border-top: 1px solid #46535a;
+    border-bottom: 1px solid #46535a;
+  }
+
+  .pf-navigation a {
+    padding: 8px 10px;
+    color: #bba47e;
+    background: #252d31;
+    border: 1px solid #48545a;
+    text-decoration: none;
+    font: 8px var(--mono);
+  }
+
+  .pf-navigation a:hover {
+    color: #eee3d1;
+    border-color: #b49a6e;
+  }
+
+  .pf-section {
+    padding: 20px 0;
+    border-bottom: 1px solid #3e4a50;
+    scroll-margin-top: 20px;
+  }
+
+  .pf-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+  }
+
+  .pf-section-heading div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: #d2b78a;
+    font: 11px var(--mono);
+  }
+
+  .pf-section-heading small {
+    color: #98a5aa;
+    font: 10px var(--sans);
+  }
+
+  .pf-section-heading em {
+    color: #b49b74;
+    font: normal 8px var(--mono);
+  }
+
+  .pf-data {
+    display: grid;
+    grid-template-columns: minmax(150px, .7fr) 1.3fr;
+    gap: 0;
+    margin: 0;
+  }
+
+  .pf-data dt,
+  .pf-data dd {
+    margin: 0;
+    padding: 10px 8px;
+    border-bottom: 1px solid #354147;
+  }
+
+  .pf-data dd {
+    color: #e0d7c8;
+    font-size: 11px;
+  }
+
+  .pf-section-content p {
+    max-width: 850px;
+    color: #d0d0c8;
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre-line;
+  }
+
+  .pf-section-content h4 {
+    margin: 18px 0 8px;
+    color: #bda47d;
+    font: 9px var(--mono);
+  }
+
+  .pf-list {
+    padding-left: 18px;
+    color: #d0d0c8;
+    font-size: 11px;
+    line-height: 2;
+  }
+
+  .pf-career {
+    display: grid;
+    gap: 0;
+  }
+
+  .pf-career-row {
+    display: grid;
+    grid-template-columns: 85px 1fr;
+    gap: 12px;
+    padding: 12px 8px;
+    border-bottom: 1px solid #354147;
+    font-size: 11px;
+  }
+
+  .pf-career-row strong {
+    color: #c2a77b;
+    font-family: var(--mono);
+  }
+
+  .pf-empty {
+    color: #8f999d;
+    font: 9px var(--mono);
+    letter-spacing: 1px;
+  }
+
+  .pf-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 18px 0 8px;
+    color: #929da1;
+    font: 8px var(--mono);
+  }
+
+  .pf-actions {
+    padding-top: 12px;
+  }
+
+  @media (max-width: 650px) {
+    .pf-document {
+      padding: 14px;
+    }
+
+    .pf-identity {
+      grid-template-columns: 115px 1fr;
+      gap: 13px;
+    }
+
+    .pf-portrait img {
+      height: 170px;
+    }
+
+    .pf-classification {
+      flex-wrap: wrap;
+    }
+
+    .pf-data {
+      grid-template-columns: 1fr;
+    }
+
+    .pf-data dd {
+      padding-top: 0;
+    }
+
+    .pf-header h2 {
+      font-size: 21px;
+    }
+  }
+
+  @media print {
+    body * {
+      visibility: hidden !important;
+    }
+
+    .pf-document,
+    .pf-document * {
+      visibility: visible !important;
+    }
+
+    .pf-document {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 10mm;
+      color: #111;
+      background: #fff;
+      border: 0;
+      box-shadow: none;
+    }
+
+    .pf-document h1,
+    .pf-document h2,
+    .pf-document h3,
+    .pf-document p,
+    .pf-document dd,
+    .pf-document li,
+    .pf-document span,
+    .pf-document dt,
+    .pf-document strong {
+      color: #111 !important;
+    }
+
+    .pf-navigation,
+    .pf-actions,
+    .db-back {
+      display: none !important;
+    }
+
+    .pf-section {
+      break-inside: avoid;
+    }
+
+    .pf-portrait img {
+      filter: none;
+    }
+  }
+`;
+
+document.head.appendChild(personnelFileStyles);
+
+/* END BUILD 05.0 */
