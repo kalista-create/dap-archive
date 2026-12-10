@@ -2334,3 +2334,107 @@ personnelFileStyles.textContent = `
 document.head.appendChild(personnelFileStyles);
 
 /* END BUILD 05.0 */
+
+/* BUILD 05.1 — RUSSIAN PERSONNEL FILE INTERFACE */
+
+// Переводим содержимое досье Оливера Гранта
+
+Object.assign(personnelProfiles['DAP-001'], {
+  education: [
+    '1973–1977 · Манчестерский университет',
+    'Специальность: государственное управление и международные отношения'
+  ],
+
+  background: `До поступления в DAP Грант работал
+    в административном секторе одного из государственных
+    учреждений Великобритании. Его предыдущий
+    профессиональный опыт был проверен при приёме
+    на службу.`,
+
+  career: [
+    ['1981', 'Сотрудник отдела административной документации'],
+    ['1985', 'Координатор центральной документации'],
+    ['1989', 'Региональный административный инспектор'],
+    ['1993', 'Заместитель директора центрального управления'],
+    ['1997', 'Руководитель центрального управления']
+  ],
+
+  personality: `Сдержанный, методичный и дисциплинированный.
+    Предпочитает письменные распоряжения устным договорённостям.
+    Редко проявляет эмоции в профессиональной обстановке.
+    Требует строгого соблюдения установленных процедур.`,
+
+  evaluation: `Считается одним из наиболее надёжных административных
+    руководителей центрального аппарата. Отличается высокой
+    организованностью и выраженной склонностью к контролю
+    ключевых процессов.
+
+    Неохотно делегирует полномочия. Существенных нарушений
+    служебной дисциплины не зарегистрировано.`,
+
+  notes: 'ВНУТРЕННЯЯ ОЦЕНКА · УРОВЕНЬ ДОСТУПА IV'
+});
+
+// Переводим все интерфейсные подписи
+
+const personnelDetailBeforeRussian = personnelDetail;
+
+personnelDetail = function(id) {
+  let html = personnelDetailBeforeRussian(id);
+
+  const translations = {
+    'Personnel File': 'Личное дело',
+    'INTERNAL DOCUMENT': 'ВНУТРЕННИЙ ДОКУМЕНТ',
+    'PERSONNEL RECORD': 'КАДРОВАЯ ЗАПИСЬ',
+    'REVISION · 2003': 'РЕДАКЦИЯ · 2003',
+    'DOCUMENT TYPE · HR-01': 'ТИП ДОКУМЕНТА · HR-01',
+    'IDENTIFICATION PHOTOGRAPH': 'ИДЕНТИФИКАЦИОННАЯ ФОТОГРАФИЯ',
+    'REGISTERED PERSONNEL': 'ЗАРЕГИСТРИРОВАННЫЙ СОТРУДНИК',
+    'ACTIVE SERVICE': 'СОСТОИТ НА СЛУЖБЕ',
+    'PERSONNEL ID': 'ТАБЕЛЬНЫЙ НОМЕР',
+    'AGE': 'ВОЗРАСТ',
+    'DIRECTORATE': 'УПРАВЛЕНИЕ',
+    'CLEARANCE': 'УРОВЕНЬ ДОПУСКА',
+
+    'OVERVIEW': 'ОБЩИЕ СВЕДЕНИЯ',
+    'BACKGROUND': 'БИОГРАФИЯ',
+    'SERVICE HISTORY': 'ИСТОРИЯ СЛУЖБЫ',
+    'ASSESSMENT': 'ХАРАКТЕРИСТИКА',
+    'MEDICAL': 'МЕДИЦИНСКИЕ СВЕДЕНИЯ',
+    'INTERNAL NOTES': 'ВНУТРЕННИЕ ПРИМЕЧАНИЯ',
+
+    'Full legal name': 'Полное имя',
+    'Date of birth': 'Дата рождения',
+    'Place of birth': 'Место рождения',
+    'Citizenship': 'Гражданство',
+    'Languages': 'Владение языками',
+    'Recruitment date': 'Дата поступления на службу',
+    'Current appointment': 'Назначение на должность',
+    'Service status': 'Статус службы',
+
+    'EDUCATION': 'ОБРАЗОВАНИЕ',
+    'PROFESSIONAL BACKGROUND': 'ПРОФЕССИОНАЛЬНАЯ БИОГРАФИЯ',
+    'INTERNAL PERFORMANCE EVALUATION': 'ВНУТРЕННЯЯ СЛУЖЕБНАЯ ОЦЕНКА',
+
+    'ACCESS LEVEL IV': 'УРОВЕНЬ ДОСТУПА IV',
+    'RESTRICTED': 'ОГРАНИЧЕННЫЙ ДОСТУП',
+    'CONFIDENTIAL': 'КОНФИДЕНЦИАЛЬНО',
+
+    'MEDICAL RECORDS': 'МЕДИЦИНСКИЕ СВЕДЕНИЯ',
+    'FAMILY & PERSONAL LINKS': 'СЕМЬЯ И ЛИЧНЫЕ СВЯЗИ',
+    'ATTACHMENTS': 'ПРИЛОЖЕНИЯ',
+
+    'NOT LOADED': 'НЕ ЗАГРУЖЕНО',
+    'END OF DOCUMENT': 'КОНЕЦ ДОКУМЕНТА',
+    'CENTRAL PERSONNEL ARCHIVE': 'ЦЕНТРАЛЬНЫЙ КАДРОВЫЙ АРХИВ',
+    'PRINT PERSONNEL FILE': 'РАСПЕЧАТАТЬ ЛИЧНОЕ ДЕЛО'
+  };
+
+  for (const [english, russian] of Object.entries(translations)) {
+    html = html.replaceAll(english, russian);
+  }
+
+  return html;
+};
+
+/* END BUILD 05.1 */
